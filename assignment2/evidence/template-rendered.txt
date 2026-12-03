@@ -1,0 +1,68 @@
+a2-web-1 | CHANGED | rc=0 >>
+<!doctype html>
+<html>
+  <head><title>ACS730 Assignment 2</title></head>
+  <body>
+    <h1>ACS730 Assignment 2</h1>
+    <p>Owner: adamaj1</p>
+    <p>Port: 80</p>
+    <p>OS: Amazon 2023</p>
+    <p>Build: ansible-converge</p>
+  </body>
+</html>
+user nginx;
+worker_processes auto;
+error_log /var/log/nginx/error.log notice;
+pid /run/nginx.pid;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    access_log /var/log/nginx/access.log;
+    server_tokens off;
+
+    server {
+        listen 80 default_server;
+        server_name _;
+        root /usr/share/nginx/a2;
+        index index.html;
+    }
+}
+a2-web-0 | CHANGED | rc=0 >>
+<!doctype html>
+<html>
+  <head><title>ACS730 Assignment 2</title></head>
+  <body>
+    <h1>ACS730 Assignment 2</h1>
+    <p>Owner: adamaj1</p>
+    <p>Port: 80</p>
+    <p>OS: Amazon 2023</p>
+    <p>Build: ansible-converge</p>
+  </body>
+</html>
+user nginx;
+worker_processes auto;
+error_log /var/log/nginx/error.log notice;
+pid /run/nginx.pid;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    access_log /var/log/nginx/access.log;
+    server_tokens off;
+
+    server {
+        listen 80 default_server;
+        server_name _;
+        root /usr/share/nginx/a2;
+        index index.html;
+    }
+}

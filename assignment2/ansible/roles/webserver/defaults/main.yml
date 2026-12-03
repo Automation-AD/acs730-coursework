@@ -1,0 +1,7 @@
+---
+web_port: 80
+web_root: /usr/share/nginx/a2
+web_server_tokens: "off"
+site_title: "ACS730 Assignment 2"
+site_owner: "adamaj1"
+build_tag: "ansible-converge"

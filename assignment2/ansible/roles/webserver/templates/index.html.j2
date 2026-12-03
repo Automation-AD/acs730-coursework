@@ -1,0 +1,11 @@
+<!doctype html>
+<html>
+  <head><title>{{ site_title }}</title></head>
+  <body>
+    <h1>{{ site_title }}</h1>
+    <p>Owner: {{ site_owner }}</p>
+    <p>Port: {{ web_port }}</p>
+    <p>OS: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_major_version'] }}</p>
+    <p>Build: {{ build_tag }}</p>
+  </body>
+</html>

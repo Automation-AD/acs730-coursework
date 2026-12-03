@@ -1,0 +1,11 @@
+---
+galaxy_info:
+  author: adamaj1
+  description: nginx web server for ACS730 Assignment 2
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Amazon Linux
+      versions:
+        - "2023"
+dependencies: []

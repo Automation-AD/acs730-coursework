@@ -1,0 +1,3 @@
+Clock start: just before the terraform apply that launches one t3.micro
+Clock stop: first HTTP 200 that returns the site title
+golden boot-to-ready: 29 seconds
