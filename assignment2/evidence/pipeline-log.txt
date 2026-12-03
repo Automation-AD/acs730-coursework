@@ -711,16 +711,16 @@ deploy	terraform apply	2026-12-03T19:39:13.1356716Z ^[[0m^[[1maws_instance.web[1
 deploy	terraform apply	2026-12-03T19:39:13.1367472Z ^[[0m^[[1maws_instance.web[0]: Creating...^[[0m^[[0m
 deploy	terraform apply	2026-12-03T19:39:23.1389026Z ^[[0m^[[1maws_instance.web[0]: Still creating... [10s elapsed]^[[0m^[[0m
 deploy	terraform apply	2026-12-03T19:39:23.1389860Z ^[[0m^[[1maws_instance.web[1]: Still creating... [10s elapsed]^[[0m^[[0m
-deploy	terraform apply	2026-12-03T19:39:26.6550984Z ^[[0m^[[1maws_instance.web[1]: Creation complete after 14s [id=i-01acee6336ce0fd1f]^[[0m
-deploy	terraform apply	2026-12-03T19:39:26.7392980Z ^[[0m^[[1maws_instance.web[0]: Creation complete after 14s [id=i-0de25ad1d1680c14b]^[[0m
+deploy	terraform apply	2026-12-03T19:39:26.6550984Z ^[[0m^[[1maws_instance.web[1]: Creation complete after 14s [id=i-REDACTED]^[[0m
+deploy	terraform apply	2026-12-03T19:39:26.7392980Z ^[[0m^[[1maws_instance.web[0]: Creation complete after 14s [id=i-REDACTED]^[[0m
 deploy	terraform apply	2026-12-03T19:39:27.2779874Z ^[[0m^[[1m^[[32m
 deploy	terraform apply	2026-12-03T19:39:27.2780855Z Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
 deploy	terraform apply	2026-12-03T19:39:27.2783375Z ^[[0m^[[0m^[[1m^[[32m
 deploy	terraform apply	2026-12-03T19:39:27.2784180Z Outputs:
 deploy	terraform apply	2026-12-03T19:39:27.2784473Z 
 deploy	terraform apply	2026-12-03T19:39:27.2784916Z ^[[0mweb_public_ips = [
-deploy	terraform apply	2026-12-03T19:39:27.2785511Z   "54.226.202.194",
-deploy	terraform apply	2026-12-03T19:39:27.2785921Z   "3.90.202.3",
+deploy	terraform apply	2026-12-03T19:39:27.2785511Z   "x.x.x.x",
+deploy	terraform apply	2026-12-03T19:39:27.2785921Z   "x.x.x.x",
 deploy	terraform apply	2026-12-03T19:39:27.2786204Z ]
 deploy	Configure with Ansible over SSM	﻿2026-12-03T19:39:27.2962996Z ##[group]Run for i in $(seq 1 30); do
 deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.2963355Z ^[[36;1mfor i in $(seq 1 30); do^[[0m

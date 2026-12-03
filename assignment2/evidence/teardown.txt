@@ -1,2 +1,13 @@
 == terraform destroy (instances from the pipeline run)
 Destroy complete! Resources: 3 destroyed.
+
+== aws ec2 deregister-image --image-id ami-01b44dc4854a52d79
+deregistered
+== aws ec2 delete-snapshot --snapshot-id snap-09d3585422b1b6bf5
+deleted
+== audit
+own AMIs: 0
+own snapshots: 0
+instances: acs730-workstation
+packer key pairs: 0
+assignment2 or packer security groups: 0
