@@ -1,5 +1,5 @@
 # Assignment 2
 
-Instructions for this section will be provided in class and on Blackboard when we reach it.
+Ansible role with dynamic inventory, run from GitHub Actions, compared with a Packer golden AMI.
 
-Put your work for Assignment 2 in this folder.
+Write-up is in [REPORT.md](REPORT.md). Evidence is in `evidence/`.

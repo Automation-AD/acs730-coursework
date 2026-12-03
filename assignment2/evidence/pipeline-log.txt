@@ -1,0 +1,808 @@
+deploy	Set up job	﻿2026-12-03T19:38:26.6483645Z Current runner version: '2.338.2'
+deploy	Set up job	2026-12-03T19:38:26.6510614Z ##[group]Runner Image Provisioner
+deploy	Set up job	2026-12-03T19:38:26.6511806Z Hosted Compute Agent
+deploy	Set up job	2026-12-03T19:38:26.6512468Z Version: 20261111.635
+deploy	Set up job	2026-12-03T19:38:26.6513226Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+deploy	Set up job	2026-12-03T19:38:26.6514052Z Build Date: 2026-11-11T01:49:01Z
+deploy	Set up job	2026-12-03T19:38:26.6514793Z Worker ID: {2fb254de-5d87-4f5d-9b54-c87b184d0af2}
+deploy	Set up job	2026-12-03T19:38:26.6515641Z Region: westus2
+deploy	Set up job	2026-12-03T19:38:26.6516241Z Cloud: Azure
+deploy	Set up job	2026-12-03T19:38:26.6516848Z ##[endgroup]
+deploy	Set up job	2026-12-03T19:38:26.6518501Z ##[group]Operating System
+deploy	Set up job	2026-12-03T19:38:26.6519237Z Ubuntu
+deploy	Set up job	2026-12-03T19:38:26.6519910Z 24.04.5
+deploy	Set up job	2026-12-03T19:38:26.6520470Z LTS
+deploy	Set up job	2026-12-03T19:38:26.6521156Z ##[endgroup]
+deploy	Set up job	2026-12-03T19:38:26.6522204Z ##[group]Runner Image
+deploy	Set up job	2026-12-03T19:38:26.6522926Z Image: ubuntu-24.04
+deploy	Set up job	2026-12-03T19:38:26.6523739Z Version: 20261129.29.1
+deploy	Set up job	2026-12-03T19:38:26.6525317Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+deploy	Set up job	2026-12-03T19:38:26.6527281Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+deploy	Set up job	2026-12-03T19:38:26.6528434Z ##[endgroup]
+deploy	Set up job	2026-12-03T19:38:26.6529679Z ##[group]GITHUB_TOKEN Permissions
+deploy	Set up job	2026-12-03T19:38:26.6532265Z Contents: read
+deploy	Set up job	2026-12-03T19:38:26.6532939Z Metadata: read
+deploy	Set up job	2026-12-03T19:38:26.6533706Z ##[endgroup]
+deploy	Set up job	2026-12-03T19:38:26.6535830Z Secret source: Actions
+deploy	Set up job	2026-12-03T19:38:26.6536983Z Cache mode: write
+deploy	Set up job	2026-12-03T19:38:26.6537739Z Prepare workflow directory
+deploy	Set up job	2026-12-03T19:38:26.6952846Z Prepare all required actions
+deploy	Set up job	2026-12-03T19:38:26.7028257Z Getting action download info
+deploy	Set up job	2026-12-03T19:38:27.1632203Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+deploy	Set up job	2026-12-03T19:38:27.3290241Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+deploy	Set up job	2026-12-03T19:38:27.4156174Z Download action repository 'aws-actions/configure-aws-credentials@v4' (SHA:7474bc4690e29a8392af63c5b98e7449536d5c3a)
+deploy	Set up job	2026-12-03T19:38:27.6567534Z Download action repository 'hashicorp/setup-terraform@v3' (SHA:b9cd54a3c349d3f38e8881555d616ced269862dd)
+deploy	Set up job	2026-12-03T19:38:27.9873282Z Complete job name: deploy
+deploy	Run actions/checkout@v4	﻿2026-12-03T19:38:28.0805686Z ##[group]Run actions/checkout@v4
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0806677Z with:
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0807198Z   repository: Automation-AD/acs730-coursework
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0811461Z   token: ***
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0811961Z   ssh-strict: true
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0812440Z   ssh-user: git
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0812920Z   persist-credentials: true
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0813452Z   clean: true
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0813935Z   sparse-checkout-cone-mode: true
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0814480Z   fetch-depth: 1
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0814941Z   fetch-tags: false
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0815413Z   show-progress: true
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0815896Z   lfs: false
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0816342Z   submodules: false
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0816853Z   set-safe-directory: true
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0817402Z   allow-unsafe-pr-checkout: false
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0818230Z env:
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0818678Z   AWS_REGION: us-east-1
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0819188Z   TF_IN_AUTOMATION: true
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.0819691Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4009635Z Syncing repository: Automation-AD/acs730-coursework
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4012233Z ##[group]Getting Git version info
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4013176Z Working directory is '/home/runner/work/acs730-coursework/acs730-coursework'
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4014593Z [command]/usr/bin/git version
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4126995Z git version 2.56.1
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4150168Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4165452Z Temporarily overriding HOME='/home/runner/work/_temp/9e820d49-23d7-4dcf-9200-3c79f6aee02b' before making global git config changes
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4167954Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4172147Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4234285Z Deleting the contents of '/home/runner/work/acs730-coursework/acs730-coursework'
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4239492Z ##[group]Initializing the repository
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4244258Z [command]/usr/bin/git init /home/runner/work/acs730-coursework/acs730-coursework
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4393373Z hint: Using 'master' as the name for the initial branch. This default branch name
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4395308Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4396865Z hint: to use in all of your new repositories, which will suppress this warning,
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4398133Z hint: call:
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4398873Z hint:
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4399799Z hint: 	git config --global init.defaultBranch <name>
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4400838Z hint:
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4401972Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4403881Z hint: 'development'. The just-created branch can be renamed via this command:
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4405574Z hint:
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4406292Z hint: 	git branch -m <name>
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4407074Z hint:
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4408193Z hint: Disable this message with "git config set advice.defaultBranchName false"
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4410084Z Initialized empty Git repository in /home/runner/work/acs730-coursework/acs730-coursework/.git/
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4417549Z [command]/usr/bin/git remote add origin https://github.com/Automation-AD/acs730-coursework
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4486414Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4488139Z ##[group]Disabling automatic garbage collection
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4490844Z [command]/usr/bin/git config --local gc.auto 0
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4538980Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4540714Z ##[group]Setting up auth
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4548694Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.4608822Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.5050998Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.5098240Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.5347896Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.5394079Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.5640770Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.5692098Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.5693707Z ##[group]Fetching the repository
+deploy	Run actions/checkout@v4	2026-12-03T19:38:28.5707786Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +43e2aae6d92112c4ef726f8a688b4f2863d52b85:refs/remotes/origin/main
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.0723933Z From https://github.com/Automation-AD/acs730-coursework
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.0725409Z  * [new ref]         43e2aae6d92112c4ef726f8a688b4f2863d52b85 -> origin/main
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.0728840Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.0729966Z ##[group]Determining the checkout info
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.0732083Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.0738337Z [command]/usr/bin/git sparse-checkout disable
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.0815118Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.0870653Z ##[group]Checking out the ref
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.0872153Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.1124842Z Switched to a new branch 'main'
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.1130699Z branch 'main' set up to track 'origin/main'.
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.1138134Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.1193101Z [command]/usr/bin/git log -1 --format=%H
+deploy	Run actions/checkout@v4	2026-12-03T19:38:29.1229088Z 43e2aae6d92112c4ef726f8a688b4f2863d52b85
+deploy	Run actions/setup-python@v5	﻿2026-12-03T19:38:29.1591213Z ##[group]Run actions/setup-python@v5
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.1592447Z with:
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.1593025Z   python-version: 3.12
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.1593717Z   check-latest: false
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.1603191Z   token: ***
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.1603822Z   update-environment: true
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.1604607Z   allow-prereleases: false
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.1605352Z   freethreaded: false
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.1605996Z env:
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.1606541Z   AWS_REGION: us-east-1
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.1607236Z   TF_IN_AUTOMATION: true
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.1607923Z ##[endgroup]
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.3061182Z ##[group]Installed versions
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.3159725Z (node:2838) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.3163946Z (Use `node --trace-deprecation ...` to show where the warning was created)
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.3167127Z Successfully set up CPython (3.12.16)
+deploy	Run actions/setup-python@v5	2026-12-03T19:38:29.3170145Z ##[endgroup]
+deploy	Install Ansible and AWS collections	﻿2026-12-03T19:38:29.3356476Z ##[group]Run python3 -m pip install --quiet "ansible-core==2.16.14" "boto3==1.40.0" "botocore==1.40.0"
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3359084Z ^[[36;1mpython3 -m pip install --quiet "ansible-core==2.16.14" "boto3==1.40.0" "botocore==1.40.0"^[[0m
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3361449Z ^[[36;1mansible-galaxy collection install "amazon.aws:==9.5.0" "community.aws:==9.3.0"^[[0m
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3423626Z shell: /usr/bin/bash -e {0}
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3424400Z env:
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3424929Z   AWS_REGION: us-east-1
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3425606Z   TF_IN_AUTOMATION: true
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3426525Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3427980Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3429441Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3430738Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3432411Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3433770Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:29.3434841Z ##[endgroup]
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:46.8481935Z Starting galaxy collection install process
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:46.8482919Z Process install dependency map
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:46.8483585Z Starting collection install process
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:46.8485903Z Downloading https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/amazon-aws-9.5.0.tar.gz to /home/runner/.ansible/tmp/ansible-local-2873zgx7ycte/tmpzptxobg2/amazon-aws-9.5.0-jjsrts9d
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:46.8488076Z Installing 'amazon.aws:9.5.0' to '/home/runner/.ansible/collections/ansible_collections/amazon/aws'
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:46.8488925Z amazon.aws:9.5.0 was installed successfully
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:46.8490392Z Downloading https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/community-aws-9.3.0.tar.gz to /home/runner/.ansible/tmp/ansible-local-2873zgx7ycte/tmpzptxobg2/community-aws-9.3.0-oc0thnxj
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:46.8492501Z Installing 'community.aws:9.3.0' to '/home/runner/.ansible/collections/ansible_collections/community/aws'
+deploy	Install Ansible and AWS collections	2026-12-03T19:38:46.8493293Z community.aws:9.3.0 was installed successfully
+deploy	Install Session Manager plugin	﻿2026-12-03T19:38:46.9014166Z ##[group]Run curl -sSfL -o /tmp/ssm.deb \
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9014698Z ^[[36;1mcurl -sSfL -o /tmp/ssm.deb \^[[0m
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9015371Z ^[[36;1m  "https://s3.amazonaws.com/session-manager-downloads/plugin/1.2.896.0/ubuntu_64bit/session-manager-plugin.deb"^[[0m
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9016058Z ^[[36;1msudo dpkg -i /tmp/ssm.deb^[[0m
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9062515Z shell: /usr/bin/bash -e {0}
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9062862Z env:
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9063169Z   AWS_REGION: us-east-1
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9063467Z   TF_IN_AUTOMATION: true
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9063840Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9064355Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9065098Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9065553Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9066014Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9066471Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+deploy	Install Session Manager plugin	2026-12-03T19:38:46.9066906Z ##[endgroup]
+deploy	Install Session Manager plugin	2026-12-03T19:38:48.9729682Z (Reading database ... 217194 files and directories currently installed.)
+deploy	Install Session Manager plugin	2026-12-03T19:38:48.9785354Z Preparing to unpack /tmp/ssm.deb ...
+deploy	Install Session Manager plugin	2026-12-03T19:38:49.0042266Z Start removing session-manager-plugin
+deploy	Install Session Manager plugin	2026-12-03T19:38:49.0089013Z Preparing for install
+deploy	Install Session Manager plugin	2026-12-03T19:38:49.0090263Z Unpacking session-manager-plugin (1.2.896.0-1) over (1.2.896.0-1) ...
+deploy	Install Session Manager plugin	2026-12-03T19:38:49.1037669Z Session-manager-plugin removed
+deploy	Install Session Manager plugin	2026-12-03T19:38:49.1164604Z Setting up session-manager-plugin (1.2.896.0-1) ...
+deploy	Install Session Manager plugin	2026-12-03T19:38:49.1497616Z Creating symbolic link for session-manager-plugin
+deploy	Configure AWS credentials	﻿2026-12-03T19:38:49.1802179Z ##[group]Run aws-actions/configure-aws-credentials@v4
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1802581Z with:
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1803102Z   aws-access-key-id: ***
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1803498Z   aws-secret-access-key: ***
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1806862Z   aws-session-token: ***
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1807113Z   aws-region: us-east-1
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1807354Z   audience: sts.amazonaws.com
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1807610Z   output-env-credentials: true
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1807863Z env:
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1808053Z   AWS_REGION: us-east-1
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1808276Z   TF_IN_AUTOMATION: true
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1808568Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1809021Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1809449Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1809838Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1810224Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1810654Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+deploy	Configure AWS credentials	2026-12-03T19:38:49.1810978Z ##[endgroup]
+deploy	Configure AWS credentials	2026-12-03T19:38:49.5624962Z Proceeding with IAM user credentials
+deploy	Run hashicorp/setup-terraform@v3	﻿2026-12-03T19:38:49.5794133Z ##[group]Run hashicorp/setup-terraform@v3
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5794546Z with:
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5794768Z   terraform_version: 1.10.3
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5795039Z   terraform_wrapper: false
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5795334Z   cli_config_credentials_hostname: app.terraform.io
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5795653Z env:
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5795847Z   AWS_REGION: us-east-1
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5796076Z   TF_IN_AUTOMATION: true
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5796421Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5796870Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5797340Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5797745Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5798155Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5798550Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5798903Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5799530Z   AWS_ACCESS_KEY_ID: ***
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5799880Z   AWS_SECRET_ACCESS_KEY: ***
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5803566Z   AWS_SESSION_TOKEN: ***
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.5803831Z ##[endgroup]
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.7300321Z (node:2918) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:49.7302575Z (Use `node --trace-deprecation ...` to show where the warning was created)
+deploy	Run hashicorp/setup-terraform@v3	2026-12-03T19:38:50.0576258Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/45b5023d-3930-4c9b-bf15-d1dd5da030bc
+deploy	terraform plan	﻿2026-12-03T19:38:50.6578568Z ##[group]Run terraform init -input=false
+deploy	terraform plan	2026-12-03T19:38:50.6579128Z ^[[36;1mterraform init -input=false^[[0m
+deploy	terraform plan	2026-12-03T19:38:50.6579421Z ^[[36;1mterraform validate^[[0m
+deploy	terraform plan	2026-12-03T19:38:50.6579691Z ^[[36;1mterraform plan -input=false^[[0m
+deploy	terraform plan	2026-12-03T19:38:50.6624443Z shell: /usr/bin/bash -e {0}
+deploy	terraform plan	2026-12-03T19:38:50.6624728Z env:
+deploy	terraform plan	2026-12-03T19:38:50.6624939Z   AWS_REGION: us-east-1
+deploy	terraform plan	2026-12-03T19:38:50.6625177Z   TF_IN_AUTOMATION: true
+deploy	terraform plan	2026-12-03T19:38:50.6625500Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	terraform plan	2026-12-03T19:38:50.6625975Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+deploy	terraform plan	2026-12-03T19:38:50.6626458Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	terraform plan	2026-12-03T19:38:50.6626896Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	terraform plan	2026-12-03T19:38:50.6627317Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	terraform plan	2026-12-03T19:38:50.6627733Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+deploy	terraform plan	2026-12-03T19:38:50.6628106Z   AWS_DEFAULT_REGION: us-east-1
+deploy	terraform plan	2026-12-03T19:38:50.6628537Z   AWS_ACCESS_KEY_ID: ***
+deploy	terraform plan	2026-12-03T19:38:50.6628884Z   AWS_SECRET_ACCESS_KEY: ***
+deploy	terraform plan	2026-12-03T19:38:50.6632890Z   AWS_SESSION_TOKEN: ***
+deploy	terraform plan	2026-12-03T19:38:50.6633149Z ##[endgroup]
+deploy	terraform plan	2026-12-03T19:38:50.6996287Z ^[[0m^[[1mInitializing the backend...^[[0m
+deploy	terraform plan	2026-12-03T19:38:51.3484360Z ^[[0m^[[32m
+deploy	terraform plan	2026-12-03T19:38:51.3484990Z Successfully configured the backend "s3"! Terraform will automatically
+deploy	terraform plan	2026-12-03T19:38:51.3485793Z use this backend unless the backend configuration changes.^[[0m
+deploy	terraform plan	2026-12-03T19:38:51.5988686Z ^[[0m^[[1mInitializing provider plugins...^[[0m
+deploy	terraform plan	2026-12-03T19:38:51.5990072Z - Reusing previous version of hashicorp/aws from the dependency lock file
+deploy	terraform plan	2026-12-03T19:38:51.8349019Z - Installing hashicorp/aws v5.100.0...
+deploy	terraform plan	2026-12-03T19:38:58.6898390Z - Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+deploy	terraform plan	2026-12-03T19:38:58.6898863Z 
+deploy	terraform plan	2026-12-03T19:38:58.6899450Z ^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+deploy	terraform plan	2026-12-03T19:39:00.8816745Z ^[[32m^[[1mSuccess!^[[0m The configuration is valid.
+deploy	terraform plan	2026-12-03T19:39:00.8817268Z ^[[0m
+deploy	terraform plan	2026-12-03T19:39:04.5232353Z ^[[0m^[[1mdata.aws_ssm_parameter.al2023: Reading...^[[0m^[[0m
+deploy	terraform plan	2026-12-03T19:39:04.8420563Z ^[[0m^[[1mdata.aws_ssm_parameter.al2023: Read complete after 0s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]^[[0m
+deploy	terraform plan	2026-12-03T19:39:04.9918858Z 
+deploy	terraform plan	2026-12-03T19:39:04.9919854Z Terraform used the selected providers to generate the following execution
+deploy	terraform plan	2026-12-03T19:39:04.9920733Z plan. Resource actions are indicated with the following symbols:
+deploy	terraform plan	2026-12-03T19:39:04.9921996Z   ^[[32m+^[[0m create^[[0m
+deploy	terraform plan	2026-12-03T19:39:04.9922354Z 
+deploy	terraform plan	2026-12-03T19:39:04.9922640Z Terraform will perform the following actions:
+deploy	terraform plan	2026-12-03T19:39:04.9923185Z 
+deploy	terraform plan	2026-12-03T19:39:04.9923546Z ^[[1m  # aws_instance.web[0]^[[0m will be created
+deploy	terraform plan	2026-12-03T19:39:04.9924408Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_instance" "web" {
+deploy	terraform plan	2026-12-03T19:39:04.9925419Z       ^[[32m+^[[0m^[[0m ami                                  = (sensitive value)
+deploy	terraform plan	2026-12-03T19:39:04.9926679Z       ^[[32m+^[[0m^[[0m arn                                  = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9927846Z       ^[[32m+^[[0m^[[0m associate_public_ip_address          = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9929062Z       ^[[32m+^[[0m^[[0m availability_zone                    = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9930236Z       ^[[32m+^[[0m^[[0m cpu_core_count                       = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9931577Z       ^[[32m+^[[0m^[[0m cpu_threads_per_core                 = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9932823Z       ^[[32m+^[[0m^[[0m disable_api_stop                     = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9934021Z       ^[[32m+^[[0m^[[0m disable_api_termination              = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9934769Z       ^[[32m+^[[0m^[[0m ebs_optimized                        = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9935476Z       ^[[32m+^[[0m^[[0m enable_primary_ipv6                  = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9936140Z       ^[[32m+^[[0m^[[0m get_password_data                    = false
+deploy	terraform plan	2026-12-03T19:39:04.9937484Z       ^[[32m+^[[0m^[[0m host_id                              = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9938110Z       ^[[32m+^[[0m^[[0m host_resource_group_arn              = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9938681Z       ^[[32m+^[[0m^[[0m iam_instance_profile                 = "LabInstanceProfile"
+deploy	terraform plan	2026-12-03T19:39:04.9939158Z       ^[[32m+^[[0m^[[0m id                                   = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9939629Z       ^[[32m+^[[0m^[[0m instance_initiated_shutdown_behavior = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9940137Z       ^[[32m+^[[0m^[[0m instance_lifecycle                   = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9940610Z       ^[[32m+^[[0m^[[0m instance_state                       = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9941061Z       ^[[32m+^[[0m^[[0m instance_type                        = "t3.micro"
+deploy	terraform plan	2026-12-03T19:39:04.9941997Z       ^[[32m+^[[0m^[[0m ipv6_address_count                   = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9942531Z       ^[[32m+^[[0m^[[0m ipv6_addresses                       = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9943011Z       ^[[32m+^[[0m^[[0m key_name                             = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9943489Z       ^[[32m+^[[0m^[[0m monitoring                           = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9943952Z       ^[[32m+^[[0m^[[0m outpost_arn                          = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9944423Z       ^[[32m+^[[0m^[[0m password_data                        = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9944908Z       ^[[32m+^[[0m^[[0m placement_group                      = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9945390Z       ^[[32m+^[[0m^[[0m placement_partition_number           = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9945879Z       ^[[32m+^[[0m^[[0m primary_network_interface_id         = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9946364Z       ^[[32m+^[[0m^[[0m private_dns                          = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9946818Z       ^[[32m+^[[0m^[[0m private_ip                           = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9947288Z       ^[[32m+^[[0m^[[0m public_dns                           = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9947751Z       ^[[32m+^[[0m^[[0m public_ip                            = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9948219Z       ^[[32m+^[[0m^[[0m secondary_private_ips                = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9948699Z       ^[[32m+^[[0m^[[0m security_groups                      = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9949158Z       ^[[32m+^[[0m^[[0m source_dest_check                    = true
+deploy	terraform plan	2026-12-03T19:39:04.9949621Z       ^[[32m+^[[0m^[[0m spot_instance_request_id             = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9950105Z       ^[[32m+^[[0m^[[0m subnet_id                            = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9950526Z       ^[[32m+^[[0m^[[0m tags                                 = {
+deploy	terraform plan	2026-12-03T19:39:04.9950909Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform plan	2026-12-03T19:39:04.9951269Z           ^[[32m+^[[0m^[[0m "Name"       = "a2-web-0"
+deploy	terraform plan	2026-12-03T19:39:04.9951902Z           ^[[32m+^[[0m^[[0m "Role"       = "web"
+deploy	terraform plan	2026-12-03T19:39:04.9952172Z         }
+deploy	terraform plan	2026-12-03T19:39:04.9952448Z       ^[[32m+^[[0m^[[0m tags_all                             = {
+deploy	terraform plan	2026-12-03T19:39:04.9952828Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform plan	2026-12-03T19:39:04.9953178Z           ^[[32m+^[[0m^[[0m "Name"       = "a2-web-0"
+deploy	terraform plan	2026-12-03T19:39:04.9953506Z           ^[[32m+^[[0m^[[0m "Role"       = "web"
+deploy	terraform plan	2026-12-03T19:39:04.9953770Z         }
+deploy	terraform plan	2026-12-03T19:39:04.9954090Z       ^[[32m+^[[0m^[[0m tenancy                              = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9954562Z       ^[[32m+^[[0m^[[0m user_data                            = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9955043Z       ^[[32m+^[[0m^[[0m user_data_base64                     = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9955488Z       ^[[32m+^[[0m^[[0m user_data_replace_on_change          = false
+deploy	terraform plan	2026-12-03T19:39:04.9955947Z       ^[[32m+^[[0m^[[0m vpc_security_group_ids               = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9956543Z 
+deploy	terraform plan	2026-12-03T19:39:04.9956791Z       ^[[32m+^[[0m^[[0m capacity_reservation_specification (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9957068Z 
+deploy	terraform plan	2026-12-03T19:39:04.9957229Z       ^[[32m+^[[0m^[[0m cpu_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9957442Z 
+deploy	terraform plan	2026-12-03T19:39:04.9957620Z       ^[[32m+^[[0m^[[0m ebs_block_device (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9957834Z 
+deploy	terraform plan	2026-12-03T19:39:04.9958009Z       ^[[32m+^[[0m^[[0m enclave_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9958226Z 
+deploy	terraform plan	2026-12-03T19:39:04.9958414Z       ^[[32m+^[[0m^[[0m ephemeral_block_device (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9958654Z 
+deploy	terraform plan	2026-12-03T19:39:04.9958851Z       ^[[32m+^[[0m^[[0m instance_market_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9959156Z 
+deploy	terraform plan	2026-12-03T19:39:04.9959334Z       ^[[32m+^[[0m^[[0m maintenance_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9959598Z 
+deploy	terraform plan	2026-12-03T19:39:04.9959772Z       ^[[32m+^[[0m^[[0m metadata_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9959996Z 
+deploy	terraform plan	2026-12-03T19:39:04.9960170Z       ^[[32m+^[[0m^[[0m network_interface (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9960395Z 
+deploy	terraform plan	2026-12-03T19:39:04.9960593Z       ^[[32m+^[[0m^[[0m private_dns_name_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9960826Z 
+deploy	terraform plan	2026-12-03T19:39:04.9960997Z       ^[[32m+^[[0m^[[0m root_block_device (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9961278Z     }
+deploy	terraform plan	2026-12-03T19:39:04.9961585Z 
+deploy	terraform plan	2026-12-03T19:39:04.9961754Z ^[[1m  # aws_instance.web[1]^[[0m will be created
+deploy	terraform plan	2026-12-03T19:39:04.9962126Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_instance" "web" {
+deploy	terraform plan	2026-12-03T19:39:04.9962541Z       ^[[32m+^[[0m^[[0m ami                                  = (sensitive value)
+deploy	terraform plan	2026-12-03T19:39:04.9963002Z       ^[[32m+^[[0m^[[0m arn                                  = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9963490Z       ^[[32m+^[[0m^[[0m associate_public_ip_address          = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9963984Z       ^[[32m+^[[0m^[[0m availability_zone                    = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9964463Z       ^[[32m+^[[0m^[[0m cpu_core_count                       = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9964958Z       ^[[32m+^[[0m^[[0m cpu_threads_per_core                 = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9965447Z       ^[[32m+^[[0m^[[0m disable_api_stop                     = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9965955Z       ^[[32m+^[[0m^[[0m disable_api_termination              = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9966447Z       ^[[32m+^[[0m^[[0m ebs_optimized                        = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9966933Z       ^[[32m+^[[0m^[[0m enable_primary_ipv6                  = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9967375Z       ^[[32m+^[[0m^[[0m get_password_data                    = false
+deploy	terraform plan	2026-12-03T19:39:04.9967818Z       ^[[32m+^[[0m^[[0m host_id                              = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9968285Z       ^[[32m+^[[0m^[[0m host_resource_group_arn              = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9968785Z       ^[[32m+^[[0m^[[0m iam_instance_profile                 = "LabInstanceProfile"
+deploy	terraform plan	2026-12-03T19:39:04.9969461Z       ^[[32m+^[[0m^[[0m id                                   = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9969949Z       ^[[32m+^[[0m^[[0m instance_initiated_shutdown_behavior = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9970445Z       ^[[32m+^[[0m^[[0m instance_lifecycle                   = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9970928Z       ^[[32m+^[[0m^[[0m instance_state                       = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9971626Z       ^[[32m+^[[0m^[[0m instance_type                        = "t3.micro"
+deploy	terraform plan	2026-12-03T19:39:04.9972121Z       ^[[32m+^[[0m^[[0m ipv6_address_count                   = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9972624Z       ^[[32m+^[[0m^[[0m ipv6_addresses                       = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9973085Z       ^[[32m+^[[0m^[[0m key_name                             = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9973550Z       ^[[32m+^[[0m^[[0m monitoring                           = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9974014Z       ^[[32m+^[[0m^[[0m outpost_arn                          = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9974828Z       ^[[32m+^[[0m^[[0m password_data                        = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9975313Z       ^[[32m+^[[0m^[[0m placement_group                      = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9975804Z       ^[[32m+^[[0m^[[0m placement_partition_number           = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9976336Z       ^[[32m+^[[0m^[[0m primary_network_interface_id         = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9976825Z       ^[[32m+^[[0m^[[0m private_dns                          = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9977282Z       ^[[32m+^[[0m^[[0m private_ip                           = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9977737Z       ^[[32m+^[[0m^[[0m public_dns                           = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9978198Z       ^[[32m+^[[0m^[[0m public_ip                            = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9978682Z       ^[[32m+^[[0m^[[0m secondary_private_ips                = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9979179Z       ^[[32m+^[[0m^[[0m security_groups                      = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9979621Z       ^[[32m+^[[0m^[[0m source_dest_check                    = true
+deploy	terraform plan	2026-12-03T19:39:04.9980069Z       ^[[32m+^[[0m^[[0m spot_instance_request_id             = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9980543Z       ^[[32m+^[[0m^[[0m subnet_id                            = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9980952Z       ^[[32m+^[[0m^[[0m tags                                 = {
+deploy	terraform plan	2026-12-03T19:39:04.9981460Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform plan	2026-12-03T19:39:04.9981830Z           ^[[32m+^[[0m^[[0m "Name"       = "a2-web-1"
+deploy	terraform plan	2026-12-03T19:39:04.9982162Z           ^[[32m+^[[0m^[[0m "Role"       = "web"
+deploy	terraform plan	2026-12-03T19:39:04.9982419Z         }
+deploy	terraform plan	2026-12-03T19:39:04.9982695Z       ^[[32m+^[[0m^[[0m tags_all                             = {
+deploy	terraform plan	2026-12-03T19:39:04.9983060Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform plan	2026-12-03T19:39:04.9983401Z           ^[[32m+^[[0m^[[0m "Name"       = "a2-web-1"
+deploy	terraform plan	2026-12-03T19:39:04.9983734Z           ^[[32m+^[[0m^[[0m "Role"       = "web"
+deploy	terraform plan	2026-12-03T19:39:04.9983981Z         }
+deploy	terraform plan	2026-12-03T19:39:04.9984290Z       ^[[32m+^[[0m^[[0m tenancy                              = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9984746Z       ^[[32m+^[[0m^[[0m user_data                            = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9985219Z       ^[[32m+^[[0m^[[0m user_data_base64                     = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9985656Z       ^[[32m+^[[0m^[[0m user_data_replace_on_change          = false
+deploy	terraform plan	2026-12-03T19:39:04.9986121Z       ^[[32m+^[[0m^[[0m vpc_security_group_ids               = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9986387Z 
+deploy	terraform plan	2026-12-03T19:39:04.9986621Z       ^[[32m+^[[0m^[[0m capacity_reservation_specification (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9986894Z 
+deploy	terraform plan	2026-12-03T19:39:04.9987051Z       ^[[32m+^[[0m^[[0m cpu_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9987262Z 
+deploy	terraform plan	2026-12-03T19:39:04.9987438Z       ^[[32m+^[[0m^[[0m ebs_block_device (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9987665Z 
+deploy	terraform plan	2026-12-03T19:39:04.9987838Z       ^[[32m+^[[0m^[[0m enclave_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9988052Z 
+deploy	terraform plan	2026-12-03T19:39:04.9988237Z       ^[[32m+^[[0m^[[0m ephemeral_block_device (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9988473Z 
+deploy	terraform plan	2026-12-03T19:39:04.9988670Z       ^[[32m+^[[0m^[[0m instance_market_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9988913Z 
+deploy	terraform plan	2026-12-03T19:39:04.9989095Z       ^[[32m+^[[0m^[[0m maintenance_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9989325Z 
+deploy	terraform plan	2026-12-03T19:39:04.9989499Z       ^[[32m+^[[0m^[[0m metadata_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9989713Z 
+deploy	terraform plan	2026-12-03T19:39:04.9989885Z       ^[[32m+^[[0m^[[0m network_interface (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9990104Z 
+deploy	terraform plan	2026-12-03T19:39:04.9990293Z       ^[[32m+^[[0m^[[0m private_dns_name_options (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9990532Z 
+deploy	terraform plan	2026-12-03T19:39:04.9990704Z       ^[[32m+^[[0m^[[0m root_block_device (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9990989Z     }
+deploy	terraform plan	2026-12-03T19:39:04.9991436Z 
+deploy	terraform plan	2026-12-03T19:39:04.9991645Z ^[[1m  # aws_security_group.web^[[0m will be created
+deploy	terraform plan	2026-12-03T19:39:04.9992079Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_security_group" "web" {
+deploy	terraform plan	2026-12-03T19:39:04.9992472Z       ^[[32m+^[[0m^[[0m arn                    = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9992934Z       ^[[32m+^[[0m^[[0m description            = "Assignment 2 web servers, HTTP only"
+deploy	terraform plan	2026-12-03T19:39:04.9993364Z       ^[[32m+^[[0m^[[0m egress                 = [
+deploy	terraform plan	2026-12-03T19:39:04.9993664Z           ^[[32m+^[[0m^[[0m {
+deploy	terraform plan	2026-12-03T19:39:04.9993943Z               ^[[32m+^[[0m^[[0m cidr_blocks      = [
+deploy	terraform plan	2026-12-03T19:39:04.9994279Z                   ^[[32m+^[[0m^[[0m "0.0.0.0/0",
+deploy	terraform plan	2026-12-03T19:39:04.9994536Z                 ]
+deploy	terraform plan	2026-12-03T19:39:04.9994792Z               ^[[32m+^[[0m^[[0m from_port        = 0
+deploy	terraform plan	2026-12-03T19:39:04.9995135Z               ^[[32m+^[[0m^[[0m ipv6_cidr_blocks = []
+deploy	terraform plan	2026-12-03T19:39:04.9995470Z               ^[[32m+^[[0m^[[0m prefix_list_ids  = []
+deploy	terraform plan	2026-12-03T19:39:04.9995838Z               ^[[32m+^[[0m^[[0m protocol         = "-1"
+deploy	terraform plan	2026-12-03T19:39:04.9996200Z               ^[[32m+^[[0m^[[0m security_groups  = []
+deploy	terraform plan	2026-12-03T19:39:04.9996534Z               ^[[32m+^[[0m^[[0m self             = false
+deploy	terraform plan	2026-12-03T19:39:04.9996860Z               ^[[32m+^[[0m^[[0m to_port          = 0
+deploy	terraform plan	2026-12-03T19:39:04.9997237Z                 ^[[90m# (1 unchanged attribute hidden)^[[0m^[[0m
+deploy	terraform plan	2026-12-03T19:39:04.9997530Z             },
+deploy	terraform plan	2026-12-03T19:39:04.9997716Z         ]
+deploy	terraform plan	2026-12-03T19:39:04.9998008Z       ^[[32m+^[[0m^[[0m id                     = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:04.9998373Z       ^[[32m+^[[0m^[[0m ingress                = [
+deploy	terraform plan	2026-12-03T19:39:04.9998673Z           ^[[32m+^[[0m^[[0m {
+deploy	terraform plan	2026-12-03T19:39:04.9998955Z               ^[[32m+^[[0m^[[0m cidr_blocks      = [
+deploy	terraform plan	2026-12-03T19:39:04.9999271Z                   ^[[32m+^[[0m^[[0m "0.0.0.0/0",
+deploy	terraform plan	2026-12-03T19:39:04.9999519Z                 ]
+deploy	terraform plan	2026-12-03T19:39:04.9999775Z               ^[[32m+^[[0m^[[0m from_port        = 80
+deploy	terraform plan	2026-12-03T19:39:05.0000106Z               ^[[32m+^[[0m^[[0m ipv6_cidr_blocks = []
+deploy	terraform plan	2026-12-03T19:39:05.0000451Z               ^[[32m+^[[0m^[[0m prefix_list_ids  = []
+deploy	terraform plan	2026-12-03T19:39:05.0000794Z               ^[[32m+^[[0m^[[0m protocol         = "tcp"
+deploy	terraform plan	2026-12-03T19:39:05.0001129Z               ^[[32m+^[[0m^[[0m security_groups  = []
+deploy	terraform plan	2026-12-03T19:39:05.0001561Z               ^[[32m+^[[0m^[[0m self             = false
+deploy	terraform plan	2026-12-03T19:39:05.0001898Z               ^[[32m+^[[0m^[[0m to_port          = 80
+deploy	terraform plan	2026-12-03T19:39:05.0002258Z                 ^[[90m# (1 unchanged attribute hidden)^[[0m^[[0m
+deploy	terraform plan	2026-12-03T19:39:05.0002546Z             },
+deploy	terraform plan	2026-12-03T19:39:05.0002729Z         ]
+deploy	terraform plan	2026-12-03T19:39:05.0003021Z       ^[[32m+^[[0m^[[0m name                   = "acs730-a2-web-sg"
+deploy	terraform plan	2026-12-03T19:39:05.0003428Z       ^[[32m+^[[0m^[[0m name_prefix            = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:05.0003839Z       ^[[32m+^[[0m^[[0m owner_id               = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:05.0004223Z       ^[[32m+^[[0m^[[0m revoke_rules_on_delete = false
+deploy	terraform plan	2026-12-03T19:39:05.0004566Z       ^[[32m+^[[0m^[[0m tags                   = {
+deploy	terraform plan	2026-12-03T19:39:05.0004916Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform plan	2026-12-03T19:39:05.0005280Z           ^[[32m+^[[0m^[[0m "Name"       = "acs730-a2-web-sg"
+deploy	terraform plan	2026-12-03T19:39:05.0005558Z         }
+deploy	terraform plan	2026-12-03T19:39:05.0005793Z       ^[[32m+^[[0m^[[0m tags_all               = {
+deploy	terraform plan	2026-12-03T19:39:05.0006134Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform plan	2026-12-03T19:39:05.0006487Z           ^[[32m+^[[0m^[[0m "Name"       = "acs730-a2-web-sg"
+deploy	terraform plan	2026-12-03T19:39:05.0006762Z         }
+deploy	terraform plan	2026-12-03T19:39:05.0007050Z       ^[[32m+^[[0m^[[0m vpc_id                 = (known after apply)
+deploy	terraform plan	2026-12-03T19:39:05.0007347Z     }
+deploy	terraform plan	2026-12-03T19:39:05.0007454Z 
+deploy	terraform plan	2026-12-03T19:39:05.0007614Z ^[[1mPlan:^[[0m 3 to add, 0 to change, 0 to destroy.
+deploy	terraform plan	2026-12-03T19:39:05.0007915Z ^[[0m
+deploy	terraform plan	2026-12-03T19:39:05.0008098Z Changes to Outputs:
+deploy	terraform plan	2026-12-03T19:39:05.0008362Z   ^[[32m+^[[0m^[[0m web_public_ips   = [
+deploy	terraform plan	2026-12-03T19:39:05.0008673Z       ^[[32m+^[[0m^[[0m (known after apply),
+deploy	terraform plan	2026-12-03T19:39:05.0008979Z       ^[[32m+^[[0m^[[0m (known after apply),
+deploy	terraform plan	2026-12-03T19:39:05.0009458Z     ]
+deploy	terraform apply	﻿2026-12-03T19:39:05.1837457Z ##[group]Run terraform apply -input=false -auto-approve
+deploy	terraform apply	2026-12-03T19:39:05.1837927Z ^[[36;1mterraform apply -input=false -auto-approve^[[0m
+deploy	terraform apply	2026-12-03T19:39:05.1890496Z shell: /usr/bin/bash -e {0}
+deploy	terraform apply	2026-12-03T19:39:05.1890768Z env:
+deploy	terraform apply	2026-12-03T19:39:05.1890965Z   AWS_REGION: us-east-1
+deploy	terraform apply	2026-12-03T19:39:05.1891671Z   TF_IN_AUTOMATION: true
+deploy	terraform apply	2026-12-03T19:39:05.1892189Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	terraform apply	2026-12-03T19:39:05.1892813Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+deploy	terraform apply	2026-12-03T19:39:05.1893262Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	terraform apply	2026-12-03T19:39:05.1893677Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	terraform apply	2026-12-03T19:39:05.1894105Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	terraform apply	2026-12-03T19:39:05.1894512Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+deploy	terraform apply	2026-12-03T19:39:05.1894869Z   AWS_DEFAULT_REGION: us-east-1
+deploy	terraform apply	2026-12-03T19:39:05.1895344Z   AWS_ACCESS_KEY_ID: ***
+deploy	terraform apply	2026-12-03T19:39:05.1896004Z   AWS_SECRET_ACCESS_KEY: ***
+deploy	terraform apply	2026-12-03T19:39:05.1900892Z   AWS_SESSION_TOKEN: ***
+deploy	terraform apply	2026-12-03T19:39:05.1901142Z ##[endgroup]
+deploy	terraform apply	2026-12-03T19:39:08.8273128Z ^[[0m^[[1mdata.aws_ssm_parameter.al2023: Reading...^[[0m^[[0m
+deploy	terraform apply	2026-12-03T19:39:09.1001742Z ^[[0m^[[1mdata.aws_ssm_parameter.al2023: Read complete after 0s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]^[[0m
+deploy	terraform apply	2026-12-03T19:39:09.2547072Z 
+deploy	terraform apply	2026-12-03T19:39:09.2548543Z Terraform used the selected providers to generate the following execution
+deploy	terraform apply	2026-12-03T19:39:09.2549582Z plan. Resource actions are indicated with the following symbols:
+deploy	terraform apply	2026-12-03T19:39:09.2550368Z   ^[[32m+^[[0m create^[[0m
+deploy	terraform apply	2026-12-03T19:39:09.2550563Z 
+deploy	terraform apply	2026-12-03T19:39:09.2550837Z Terraform will perform the following actions:
+deploy	terraform apply	2026-12-03T19:39:09.2552262Z 
+deploy	terraform apply	2026-12-03T19:39:09.2552556Z ^[[1m  # aws_instance.web[0]^[[0m will be created
+deploy	terraform apply	2026-12-03T19:39:09.2553091Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_instance" "web" {
+deploy	terraform apply	2026-12-03T19:39:09.2553721Z       ^[[32m+^[[0m^[[0m ami                                  = (sensitive value)
+deploy	terraform apply	2026-12-03T19:39:09.2554406Z       ^[[32m+^[[0m^[[0m arn                                  = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2555091Z       ^[[32m+^[[0m^[[0m associate_public_ip_address          = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2556490Z       ^[[32m+^[[0m^[[0m availability_zone                    = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2557316Z       ^[[32m+^[[0m^[[0m cpu_core_count                       = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2558490Z       ^[[32m+^[[0m^[[0m cpu_threads_per_core                 = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2559306Z       ^[[32m+^[[0m^[[0m disable_api_stop                     = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2560124Z       ^[[32m+^[[0m^[[0m disable_api_termination              = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2560923Z       ^[[32m+^[[0m^[[0m ebs_optimized                        = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2562156Z       ^[[32m+^[[0m^[[0m enable_primary_ipv6                  = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2563419Z       ^[[32m+^[[0m^[[0m get_password_data                    = false
+deploy	terraform apply	2026-12-03T19:39:09.2564588Z       ^[[32m+^[[0m^[[0m host_id                              = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2565395Z       ^[[32m+^[[0m^[[0m host_resource_group_arn              = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2566237Z       ^[[32m+^[[0m^[[0m iam_instance_profile                 = "LabInstanceProfile"
+deploy	terraform apply	2026-12-03T19:39:09.2566902Z       ^[[32m+^[[0m^[[0m id                                   = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2567404Z       ^[[32m+^[[0m^[[0m instance_initiated_shutdown_behavior = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2567949Z       ^[[32m+^[[0m^[[0m instance_lifecycle                   = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2568464Z       ^[[32m+^[[0m^[[0m instance_state                       = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2569102Z       ^[[32m+^[[0m^[[0m instance_type                        = "t3.micro"
+deploy	terraform apply	2026-12-03T19:39:09.2570018Z       ^[[32m+^[[0m^[[0m ipv6_address_count                   = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2570837Z       ^[[32m+^[[0m^[[0m ipv6_addresses                       = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2571737Z       ^[[32m+^[[0m^[[0m key_name                             = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2572638Z       ^[[32m+^[[0m^[[0m monitoring                           = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2573205Z       ^[[32m+^[[0m^[[0m outpost_arn                          = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2573729Z       ^[[32m+^[[0m^[[0m password_data                        = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2574270Z       ^[[32m+^[[0m^[[0m placement_group                      = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2574808Z       ^[[32m+^[[0m^[[0m placement_partition_number           = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2575363Z       ^[[32m+^[[0m^[[0m primary_network_interface_id         = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2575884Z       ^[[32m+^[[0m^[[0m private_dns                          = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2576402Z       ^[[32m+^[[0m^[[0m private_ip                           = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2576908Z       ^[[32m+^[[0m^[[0m public_dns                           = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2577371Z       ^[[32m+^[[0m^[[0m public_ip                            = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2577847Z       ^[[32m+^[[0m^[[0m secondary_private_ips                = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2578356Z       ^[[32m+^[[0m^[[0m security_groups                      = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2578810Z       ^[[32m+^[[0m^[[0m source_dest_check                    = true
+deploy	terraform apply	2026-12-03T19:39:09.2579272Z       ^[[32m+^[[0m^[[0m spot_instance_request_id             = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2579754Z       ^[[32m+^[[0m^[[0m subnet_id                            = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2580180Z       ^[[32m+^[[0m^[[0m tags                                 = {
+deploy	terraform apply	2026-12-03T19:39:09.2580570Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform apply	2026-12-03T19:39:09.2580944Z           ^[[32m+^[[0m^[[0m "Name"       = "a2-web-0"
+deploy	terraform apply	2026-12-03T19:39:09.2581278Z           ^[[32m+^[[0m^[[0m "Role"       = "web"
+deploy	terraform apply	2026-12-03T19:39:09.2581777Z         }
+deploy	terraform apply	2026-12-03T19:39:09.2582071Z       ^[[32m+^[[0m^[[0m tags_all                             = {
+deploy	terraform apply	2026-12-03T19:39:09.2582449Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform apply	2026-12-03T19:39:09.2582789Z           ^[[32m+^[[0m^[[0m "Name"       = "a2-web-0"
+deploy	terraform apply	2026-12-03T19:39:09.2583120Z           ^[[32m+^[[0m^[[0m "Role"       = "web"
+deploy	terraform apply	2026-12-03T19:39:09.2583378Z         }
+deploy	terraform apply	2026-12-03T19:39:09.2583703Z       ^[[32m+^[[0m^[[0m tenancy                              = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2584191Z       ^[[32m+^[[0m^[[0m user_data                            = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2584672Z       ^[[32m+^[[0m^[[0m user_data_base64                     = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2585127Z       ^[[32m+^[[0m^[[0m user_data_replace_on_change          = false
+deploy	terraform apply	2026-12-03T19:39:09.2585607Z       ^[[32m+^[[0m^[[0m vpc_security_group_ids               = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2585880Z 
+deploy	terraform apply	2026-12-03T19:39:09.2586123Z       ^[[32m+^[[0m^[[0m capacity_reservation_specification (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2586402Z 
+deploy	terraform apply	2026-12-03T19:39:09.2586567Z       ^[[32m+^[[0m^[[0m cpu_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2586781Z 
+deploy	terraform apply	2026-12-03T19:39:09.2586955Z       ^[[32m+^[[0m^[[0m ebs_block_device (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2587176Z 
+deploy	terraform apply	2026-12-03T19:39:09.2587344Z       ^[[32m+^[[0m^[[0m enclave_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2587558Z 
+deploy	terraform apply	2026-12-03T19:39:09.2587909Z       ^[[32m+^[[0m^[[0m ephemeral_block_device (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2588150Z 
+deploy	terraform apply	2026-12-03T19:39:09.2588425Z       ^[[32m+^[[0m^[[0m instance_market_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2588859Z 
+deploy	terraform apply	2026-12-03T19:39:09.2589232Z       ^[[32m+^[[0m^[[0m maintenance_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2589678Z 
+deploy	terraform apply	2026-12-03T19:39:09.2590125Z       ^[[32m+^[[0m^[[0m metadata_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2590613Z 
+deploy	terraform apply	2026-12-03T19:39:09.2590803Z       ^[[32m+^[[0m^[[0m network_interface (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2591028Z 
+deploy	terraform apply	2026-12-03T19:39:09.2591231Z       ^[[32m+^[[0m^[[0m private_dns_name_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2591752Z 
+deploy	terraform apply	2026-12-03T19:39:09.2591951Z       ^[[32m+^[[0m^[[0m root_block_device (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2592251Z     }
+deploy	terraform apply	2026-12-03T19:39:09.2592400Z 
+deploy	terraform apply	2026-12-03T19:39:09.2592566Z ^[[1m  # aws_instance.web[1]^[[0m will be created
+deploy	terraform apply	2026-12-03T19:39:09.2592936Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_instance" "web" {
+deploy	terraform apply	2026-12-03T19:39:09.2593395Z       ^[[32m+^[[0m^[[0m ami                                  = (sensitive value)
+deploy	terraform apply	2026-12-03T19:39:09.2593847Z       ^[[32m+^[[0m^[[0m arn                                  = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2594328Z       ^[[32m+^[[0m^[[0m associate_public_ip_address          = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2594821Z       ^[[32m+^[[0m^[[0m availability_zone                    = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2595304Z       ^[[32m+^[[0m^[[0m cpu_core_count                       = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2595789Z       ^[[32m+^[[0m^[[0m cpu_threads_per_core                 = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2596273Z       ^[[32m+^[[0m^[[0m disable_api_stop                     = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2596779Z       ^[[32m+^[[0m^[[0m disable_api_termination              = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2597285Z       ^[[32m+^[[0m^[[0m ebs_optimized                        = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2597761Z       ^[[32m+^[[0m^[[0m enable_primary_ipv6                  = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2598207Z       ^[[32m+^[[0m^[[0m get_password_data                    = false
+deploy	terraform apply	2026-12-03T19:39:09.2598655Z       ^[[32m+^[[0m^[[0m host_id                              = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2599130Z       ^[[32m+^[[0m^[[0m host_resource_group_arn              = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2599645Z       ^[[32m+^[[0m^[[0m iam_instance_profile                 = "LabInstanceProfile"
+deploy	terraform apply	2026-12-03T19:39:09.2600145Z       ^[[32m+^[[0m^[[0m id                                   = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2600619Z       ^[[32m+^[[0m^[[0m instance_initiated_shutdown_behavior = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2601115Z       ^[[32m+^[[0m^[[0m instance_lifecycle                   = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2601743Z       ^[[32m+^[[0m^[[0m instance_state                       = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2602208Z       ^[[32m+^[[0m^[[0m instance_type                        = "t3.micro"
+deploy	terraform apply	2026-12-03T19:39:09.2602672Z       ^[[32m+^[[0m^[[0m ipv6_address_count                   = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2603156Z       ^[[32m+^[[0m^[[0m ipv6_addresses                       = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2603620Z       ^[[32m+^[[0m^[[0m key_name                             = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2604075Z       ^[[32m+^[[0m^[[0m monitoring                           = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2604554Z       ^[[32m+^[[0m^[[0m outpost_arn                          = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2605023Z       ^[[32m+^[[0m^[[0m password_data                        = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2605501Z       ^[[32m+^[[0m^[[0m placement_group                      = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2605984Z       ^[[32m+^[[0m^[[0m placement_partition_number           = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2606479Z       ^[[32m+^[[0m^[[0m primary_network_interface_id         = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2606960Z       ^[[32m+^[[0m^[[0m private_dns                          = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2607416Z       ^[[32m+^[[0m^[[0m private_ip                           = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2607871Z       ^[[32m+^[[0m^[[0m public_dns                           = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2608331Z       ^[[32m+^[[0m^[[0m public_ip                            = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2609152Z       ^[[32m+^[[0m^[[0m secondary_private_ips                = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2609757Z       ^[[32m+^[[0m^[[0m security_groups                      = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2610214Z       ^[[32m+^[[0m^[[0m source_dest_check                    = true
+deploy	terraform apply	2026-12-03T19:39:09.2610668Z       ^[[32m+^[[0m^[[0m spot_instance_request_id             = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2611135Z       ^[[32m+^[[0m^[[0m subnet_id                            = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2611691Z       ^[[32m+^[[0m^[[0m tags                                 = {
+deploy	terraform apply	2026-12-03T19:39:09.2612160Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform apply	2026-12-03T19:39:09.2612631Z           ^[[32m+^[[0m^[[0m "Name"       = "a2-web-1"
+deploy	terraform apply	2026-12-03T19:39:09.2613087Z           ^[[32m+^[[0m^[[0m "Role"       = "web"
+deploy	terraform apply	2026-12-03T19:39:09.2613707Z         }
+deploy	terraform apply	2026-12-03T19:39:09.2614142Z       ^[[32m+^[[0m^[[0m tags_all                             = {
+deploy	terraform apply	2026-12-03T19:39:09.2614698Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform apply	2026-12-03T19:39:09.2615164Z           ^[[32m+^[[0m^[[0m "Name"       = "a2-web-1"
+deploy	terraform apply	2026-12-03T19:39:09.2615704Z           ^[[32m+^[[0m^[[0m "Role"       = "web"
+deploy	terraform apply	2026-12-03T19:39:09.2616106Z         }
+deploy	terraform apply	2026-12-03T19:39:09.2616538Z       ^[[32m+^[[0m^[[0m tenancy                              = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2617191Z       ^[[32m+^[[0m^[[0m user_data                            = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2629220Z       ^[[32m+^[[0m^[[0m user_data_base64                     = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2629749Z       ^[[32m+^[[0m^[[0m user_data_replace_on_change          = false
+deploy	terraform apply	2026-12-03T19:39:09.2630289Z       ^[[32m+^[[0m^[[0m vpc_security_group_ids               = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2630577Z 
+deploy	terraform apply	2026-12-03T19:39:09.2630814Z       ^[[32m+^[[0m^[[0m capacity_reservation_specification (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2631109Z 
+deploy	terraform apply	2026-12-03T19:39:09.2631285Z       ^[[32m+^[[0m^[[0m cpu_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2631863Z 
+deploy	terraform apply	2026-12-03T19:39:09.2632071Z       ^[[32m+^[[0m^[[0m ebs_block_device (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2632309Z 
+deploy	terraform apply	2026-12-03T19:39:09.2632489Z       ^[[32m+^[[0m^[[0m enclave_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2632697Z 
+deploy	terraform apply	2026-12-03T19:39:09.2632894Z       ^[[32m+^[[0m^[[0m ephemeral_block_device (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2633138Z 
+deploy	terraform apply	2026-12-03T19:39:09.2633330Z       ^[[32m+^[[0m^[[0m instance_market_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2633571Z 
+deploy	terraform apply	2026-12-03T19:39:09.2633758Z       ^[[32m+^[[0m^[[0m maintenance_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2633988Z 
+deploy	terraform apply	2026-12-03T19:39:09.2634167Z       ^[[32m+^[[0m^[[0m metadata_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2634392Z 
+deploy	terraform apply	2026-12-03T19:39:09.2634575Z       ^[[32m+^[[0m^[[0m network_interface (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2634791Z 
+deploy	terraform apply	2026-12-03T19:39:09.2635005Z       ^[[32m+^[[0m^[[0m private_dns_name_options (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2635272Z 
+deploy	terraform apply	2026-12-03T19:39:09.2635451Z       ^[[32m+^[[0m^[[0m root_block_device (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2635758Z     }
+deploy	terraform apply	2026-12-03T19:39:09.2635864Z 
+deploy	terraform apply	2026-12-03T19:39:09.2636038Z ^[[1m  # aws_security_group.web^[[0m will be created
+deploy	terraform apply	2026-12-03T19:39:09.2636420Z ^[[0m  ^[[32m+^[[0m^[[0m resource "aws_security_group" "web" {
+deploy	terraform apply	2026-12-03T19:39:09.2636852Z       ^[[32m+^[[0m^[[0m arn                    = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2637350Z       ^[[32m+^[[0m^[[0m description            = "Assignment 2 web servers, HTTP only"
+deploy	terraform apply	2026-12-03T19:39:09.2637785Z       ^[[32m+^[[0m^[[0m egress                 = [
+deploy	terraform apply	2026-12-03T19:39:09.2638099Z           ^[[32m+^[[0m^[[0m {
+deploy	terraform apply	2026-12-03T19:39:09.2638384Z               ^[[32m+^[[0m^[[0m cidr_blocks      = [
+deploy	terraform apply	2026-12-03T19:39:09.2638709Z                   ^[[32m+^[[0m^[[0m "0.0.0.0/0",
+deploy	terraform apply	2026-12-03T19:39:09.2638972Z                 ]
+deploy	terraform apply	2026-12-03T19:39:09.2639223Z               ^[[32m+^[[0m^[[0m from_port        = 0
+deploy	terraform apply	2026-12-03T19:39:09.2639554Z               ^[[32m+^[[0m^[[0m ipv6_cidr_blocks = []
+deploy	terraform apply	2026-12-03T19:39:09.2640101Z               ^[[32m+^[[0m^[[0m prefix_list_ids  = []
+deploy	terraform apply	2026-12-03T19:39:09.2640570Z               ^[[32m+^[[0m^[[0m protocol         = "-1"
+deploy	terraform apply	2026-12-03T19:39:09.2640910Z               ^[[32m+^[[0m^[[0m security_groups  = []
+deploy	terraform apply	2026-12-03T19:39:09.2641245Z               ^[[32m+^[[0m^[[0m self             = false
+deploy	terraform apply	2026-12-03T19:39:09.2641893Z               ^[[32m+^[[0m^[[0m to_port          = 0
+deploy	terraform apply	2026-12-03T19:39:09.2642270Z                 ^[[90m# (1 unchanged attribute hidden)^[[0m^[[0m
+deploy	terraform apply	2026-12-03T19:39:09.2642567Z             },
+deploy	terraform apply	2026-12-03T19:39:09.2642766Z         ]
+deploy	terraform apply	2026-12-03T19:39:09.2643052Z       ^[[32m+^[[0m^[[0m id                     = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2643420Z       ^[[32m+^[[0m^[[0m ingress                = [
+deploy	terraform apply	2026-12-03T19:39:09.2643729Z           ^[[32m+^[[0m^[[0m {
+deploy	terraform apply	2026-12-03T19:39:09.2644014Z               ^[[32m+^[[0m^[[0m cidr_blocks      = [
+deploy	terraform apply	2026-12-03T19:39:09.2644337Z                   ^[[32m+^[[0m^[[0m "0.0.0.0/0",
+deploy	terraform apply	2026-12-03T19:39:09.2644604Z                 ]
+deploy	terraform apply	2026-12-03T19:39:09.2644866Z               ^[[32m+^[[0m^[[0m from_port        = 80
+deploy	terraform apply	2026-12-03T19:39:09.2645202Z               ^[[32m+^[[0m^[[0m ipv6_cidr_blocks = []
+deploy	terraform apply	2026-12-03T19:39:09.2645537Z               ^[[32m+^[[0m^[[0m prefix_list_ids  = []
+deploy	terraform apply	2026-12-03T19:39:09.2645876Z               ^[[32m+^[[0m^[[0m protocol         = "tcp"
+deploy	terraform apply	2026-12-03T19:39:09.2646214Z               ^[[32m+^[[0m^[[0m security_groups  = []
+deploy	terraform apply	2026-12-03T19:39:09.2646551Z               ^[[32m+^[[0m^[[0m self             = false
+deploy	terraform apply	2026-12-03T19:39:09.2646879Z               ^[[32m+^[[0m^[[0m to_port          = 80
+deploy	terraform apply	2026-12-03T19:39:09.2647246Z                 ^[[90m# (1 unchanged attribute hidden)^[[0m^[[0m
+deploy	terraform apply	2026-12-03T19:39:09.2647549Z             },
+deploy	terraform apply	2026-12-03T19:39:09.2647737Z         ]
+deploy	terraform apply	2026-12-03T19:39:09.2648028Z       ^[[32m+^[[0m^[[0m name                   = "acs730-a2-web-sg"
+deploy	terraform apply	2026-12-03T19:39:09.2648450Z       ^[[32m+^[[0m^[[0m name_prefix            = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2648865Z       ^[[32m+^[[0m^[[0m owner_id               = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2649251Z       ^[[32m+^[[0m^[[0m revoke_rules_on_delete = false
+deploy	terraform apply	2026-12-03T19:39:09.2649608Z       ^[[32m+^[[0m^[[0m tags                   = {
+deploy	terraform apply	2026-12-03T19:39:09.2649952Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform apply	2026-12-03T19:39:09.2650319Z           ^[[32m+^[[0m^[[0m "Name"       = "acs730-a2-web-sg"
+deploy	terraform apply	2026-12-03T19:39:09.2650788Z         }
+deploy	terraform apply	2026-12-03T19:39:09.2651055Z       ^[[32m+^[[0m^[[0m tags_all               = {
+deploy	terraform apply	2026-12-03T19:39:09.2651672Z           ^[[32m+^[[0m^[[0m "Assignment" = "assignment2"
+deploy	terraform apply	2026-12-03T19:39:09.2652069Z           ^[[32m+^[[0m^[[0m "Name"       = "acs730-a2-web-sg"
+deploy	terraform apply	2026-12-03T19:39:09.2652349Z         }
+deploy	terraform apply	2026-12-03T19:39:09.2652638Z       ^[[32m+^[[0m^[[0m vpc_id                 = (known after apply)
+deploy	terraform apply	2026-12-03T19:39:09.2652949Z     }
+deploy	terraform apply	2026-12-03T19:39:09.2653049Z 
+deploy	terraform apply	2026-12-03T19:39:09.2653219Z ^[[1mPlan:^[[0m 3 to add, 0 to change, 0 to destroy.
+deploy	terraform apply	2026-12-03T19:39:09.2653514Z ^[[0m
+deploy	terraform apply	2026-12-03T19:39:09.2653702Z Changes to Outputs:
+deploy	terraform apply	2026-12-03T19:39:09.2653965Z   ^[[32m+^[[0m^[[0m web_public_ips   = [
+deploy	terraform apply	2026-12-03T19:39:09.2654612Z       ^[[32m+^[[0m^[[0m (known after apply),
+deploy	terraform apply	2026-12-03T19:39:09.2655008Z       ^[[32m+^[[0m^[[0m (known after apply),
+deploy	terraform apply	2026-12-03T19:39:09.2655270Z     ]
+deploy	terraform apply	2026-12-03T19:39:09.8333618Z ^[[0m^[[1maws_security_group.web: Creating...^[[0m^[[0m
+deploy	terraform apply	2026-12-03T19:39:13.1267172Z ^[[0m^[[1maws_security_group.web: Creation complete after 3s [id=sg-0c995d86270f18adc]^[[0m
+deploy	terraform apply	2026-12-03T19:39:13.1356716Z ^[[0m^[[1maws_instance.web[1]: Creating...^[[0m^[[0m
+deploy	terraform apply	2026-12-03T19:39:13.1367472Z ^[[0m^[[1maws_instance.web[0]: Creating...^[[0m^[[0m
+deploy	terraform apply	2026-12-03T19:39:23.1389026Z ^[[0m^[[1maws_instance.web[0]: Still creating... [10s elapsed]^[[0m^[[0m
+deploy	terraform apply	2026-12-03T19:39:23.1389860Z ^[[0m^[[1maws_instance.web[1]: Still creating... [10s elapsed]^[[0m^[[0m
+deploy	terraform apply	2026-12-03T19:39:26.6550984Z ^[[0m^[[1maws_instance.web[1]: Creation complete after 14s [id=i-01acee6336ce0fd1f]^[[0m
+deploy	terraform apply	2026-12-03T19:39:26.7392980Z ^[[0m^[[1maws_instance.web[0]: Creation complete after 14s [id=i-0de25ad1d1680c14b]^[[0m
+deploy	terraform apply	2026-12-03T19:39:27.2779874Z ^[[0m^[[1m^[[32m
+deploy	terraform apply	2026-12-03T19:39:27.2780855Z Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+deploy	terraform apply	2026-12-03T19:39:27.2783375Z ^[[0m^[[0m^[[1m^[[32m
+deploy	terraform apply	2026-12-03T19:39:27.2784180Z Outputs:
+deploy	terraform apply	2026-12-03T19:39:27.2784473Z 
+deploy	terraform apply	2026-12-03T19:39:27.2784916Z ^[[0mweb_public_ips = [
+deploy	terraform apply	2026-12-03T19:39:27.2785511Z   "54.226.202.194",
+deploy	terraform apply	2026-12-03T19:39:27.2785921Z   "3.90.202.3",
+deploy	terraform apply	2026-12-03T19:39:27.2786204Z ]
+deploy	Configure with Ansible over SSM	﻿2026-12-03T19:39:27.2962996Z ##[group]Run for i in $(seq 1 30); do
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.2963355Z ^[[36;1mfor i in $(seq 1 30); do^[[0m
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.2963696Z ^[[36;1m  ansible role_web -m ansible.builtin.ping && break^[[0m
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.2964091Z ^[[36;1m  echo "waiting for SSM ($i/30)"; sleep 10^[[0m
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.2964392Z ^[[36;1mdone^[[0m
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.2964616Z ^[[36;1mansible-playbook site.yml^[[0m
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3007750Z shell: /usr/bin/bash -e {0}
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3008011Z env:
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3008219Z   AWS_REGION: us-east-1
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3008456Z   TF_IN_AUTOMATION: true
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3008762Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3009248Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3009686Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3010204Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3010619Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3011059Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3011585Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3012000Z   AWS_ACCESS_KEY_ID: ***
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3012325Z   AWS_SECRET_ACCESS_KEY: ***
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3015796Z   AWS_SESSION_TOKEN: ***
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:27.3016025Z ##[endgroup]
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:32.9116759Z a2-web-0 | SUCCESS => {
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:32.9117414Z     "changed": false,
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:32.9117754Z     "ping": "pong"
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:32.9118046Z }
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:32.9118306Z a2-web-1 | SUCCESS => {
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:32.9118655Z     "changed": false,
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:32.9118952Z     "ping": "pong"
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:32.9119235Z }
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:34.1221668Z 
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:34.1222453Z PLAY [Configure the Assignment 2 web servers] **********************************
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:34.1222944Z 
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:34.1223205Z TASK [Gathering Facts] *********************************************************
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:39.3777655Z ok: [a2-web-0]
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:39.3778211Z ok: [a2-web-1]
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:39.3778479Z 
+deploy	Configure with Ansible over SSM	2026-12-03T19:39:39.3780971Z TASK [webserver : Install nginx] ***********************************************
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:14.2389298Z changed: [a2-web-0]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:14.2389782Z changed: [a2-web-1]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:14.2390045Z 
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:14.2391778Z TASK [webserver : Create the web root] *****************************************
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:18.5767662Z changed: [a2-web-1]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:18.5768165Z changed: [a2-web-0]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:18.5768385Z 
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:18.5768775Z TASK [webserver : Render the nginx config] *************************************
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:24.3000422Z changed: [a2-web-1]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:24.3001202Z changed: [a2-web-0]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:24.3001824Z 
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:24.3002293Z TASK [webserver : Render the home page] ****************************************
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:29.5830390Z changed: [a2-web-1]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:29.5830989Z changed: [a2-web-0]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:29.5831499Z 
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:29.5832006Z TASK [webserver : Enable and start nginx] **************************************
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:34.6368651Z changed: [a2-web-0]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:34.6369129Z changed: [a2-web-1]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:34.6369342Z 
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:34.6369731Z RUNNING HANDLER [webserver : Restart nginx] ************************************
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:39.0700162Z changed: [a2-web-0]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:39.0700859Z changed: [a2-web-1]
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:39.0703435Z 
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:39.0703771Z PLAY RECAP *********************************************************************
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:39.0705171Z a2-web-0                   : ok=7    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:39.0706266Z a2-web-1                   : ok=7    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+deploy	Configure with Ansible over SSM	2026-12-03T19:40:39.0706906Z 
+deploy	Post Configure AWS credentials	﻿2026-12-03T19:40:39.1958587Z Post job cleanup.
+deploy	Post Run actions/setup-python@v5	﻿2026-12-03T19:40:39.3156489Z Post job cleanup.
+deploy	Post Run actions/setup-python@v5	2026-12-03T19:40:39.4470895Z (node:3443) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+deploy	Post Run actions/setup-python@v5	2026-12-03T19:40:39.4472977Z (Use `node --trace-deprecation ...` to show where the warning was created)
+deploy	Post Run actions/checkout@v4	﻿2026-12-03T19:40:39.4684438Z Post job cleanup.
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.5654612Z [command]/usr/bin/git version
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.5711833Z git version 2.56.1
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.5748993Z Temporarily overriding HOME='/home/runner/work/_temp/e140f007-bad7-4986-b1e5-b3143be3b838' before making global git config changes
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.5750159Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.5756109Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.5803181Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.5843836Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.6128414Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.6160895Z http.https://github.com/.extraheader
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.6175787Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.6235362Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.6527163Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Post Run actions/checkout@v4	2026-12-03T19:40:39.6574156Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Complete job	﻿2026-12-03T19:40:39.7069041Z Cleaning up orphan processes
+deploy	Complete job	2026-12-03T19:40:39.7459367Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, aws-actions/configure-aws-credentials@v4, hashicorp/setup-terraform@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

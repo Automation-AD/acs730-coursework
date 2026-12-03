@@ -1,0 +1,2 @@
+== terraform destroy (instances from the pipeline run)
+Destroy complete! Resources: 3 destroyed.
