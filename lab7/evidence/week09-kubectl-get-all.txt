@@ -1,0 +1,16 @@
+Sat Dec  5 22:14:54 UTC 2026
+NAME                   STATUS   ROLES           AGE    VERSION
+acs730-control-plane   Ready    control-plane   116s   v1.31.0
+
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES           SELECTOR
+deployment.apps/acs730-lab4   2/2     2            2           84s   app          acs730-lab4:v1   app=acs730-lab4
+
+NAME                  TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/acs730-lab4   NodePort   10.96.194.12   <none>        8000:30080/TCP   8s    app=acs730-lab4
+
+NAME                    ENDPOINTS                         AGE
+endpoints/acs730-lab4   10.244.0.5:8000,10.244.0.6:8000   8s
+
+NAME                               READY   STATUS    RESTARTS   AGE   IP           NODE                   NOMINATED NODE   READINESS GATES
+pod/acs730-lab4-567567b696-g4k67   1/1     Running   0          84s   10.244.0.5   acs730-control-plane   <none>           <none>
+pod/acs730-lab4-567567b696-ltqmz   1/1     Running   0          84s   10.244.0.6   acs730-control-plane   <none>           <none>
