@@ -36,7 +36,7 @@ It deletes any old `acs730` cluster, creates a new one from `kind-cluster.yaml`,
 
 - The tag is `v1`, not `latest`, so I know which build is running and can go back to it.
 - `kind load docker-image` is needed because the kind node has its own image store. Before loading it, both Pods sat in `ErrImagePull` / `ImagePullBackOff`.
-- The Service is `NodePort` on 30080, mapped to 127.0.0.1 on the workstation. kind has no cloud provider to create a load balancer.
+- The Service is `NodePort` on 30080, mapped to 127.0.0.1 on the workstation. kind has no cloud provider, so `type: LoadBalancer` just stays `<pending>` with no error.
 
 ## Scaling
 
@@ -44,10 +44,14 @@ In `evidence/week09-scaling.txt` the Deployment went from 2/2 to 4/4. The two or
 
 ## Experiments
 
-### LoadBalancer on kind
+### Killing Pods
 
-I changed the Service to `type: LoadBalancer` and waited two minutes. `EXTERNAL-IP` stayed `<pending>`, `describe svc` showed `Events: <none>` and there was no error. curl on 30080 still worked because the node port was still open. Nothing in kind can provision a load balancer; on EKS, AWS would have created one. I changed it back to `NodePort`.
+Prediction: with 2 replicas, deleting one Pod fails no requests (maybe one or two). With 1 replica, requests fail for about 5-10 seconds until the new Pod is Ready.
 
-### Changing the ConfigMap
+I ran a curl loop on `/healthz` for 30 seconds and deleted a Pod partway through. With 2 replicas 1 request failed out of 141. With 1 replica 11 failed out of 138, over about 3 seconds, so the gap was shorter than I expected. With 2 replicas the Service keeps sending traffic to the other Pod. With 1 there is nothing to send it to until the replacement passes its readiness probe, which is why a single replica is not enough.
 
-I set `LOG_LEVEL` to `debug` and applied it. After a minute the running Pod still printed `info` and no Pods had restarted. After `kubectl rollout restart` it printed `debug`. Environment variables from a ConfigMap are only read when a container starts, so a deploy that only edits the ConfigMap can succeed and change nothing. I set it back to `info`.
+### Pull policy Always
+
+Prediction: with `imagePullPolicy: Always` the new Pod goes to `ErrImagePull` even though the image is on the node, and the old Pods keep serving.
+
+That is what happened. The new Pod sat in `ImagePullBackOff` while both old Pods stayed Running and curl still answered. `Always` makes the kubelet check a registry first, and this image isn't in one. A `latest` tag would do the same because its default pull policy is `Always`. I applied the original file again to undo it.
