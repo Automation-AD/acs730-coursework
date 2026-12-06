@@ -1,0 +1,11 @@
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+2:29AM INF 51 commits scanned.
+2:29AM INF scan completed in 299ms
+2:29AM INF no leaks found
+gitleaks exit status: 0

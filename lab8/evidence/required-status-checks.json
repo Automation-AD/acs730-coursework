@@ -1,0 +1,1 @@
+{"checks":[{"app_id":15368,"context":"tfsec"}],"contexts":["tfsec"],"contexts_url":"https://api.github.com/repos/Automation-AD/acs730-coursework/branches/main/protection/required_status_checks/contexts","strict":false,"url":"https://api.github.com/repos/Automation-AD/acs730-coursework/branches/main/protection/required_status_checks"}

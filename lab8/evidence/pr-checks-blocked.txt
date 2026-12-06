@@ -1,0 +1,7 @@
+tfsec	fail	5s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47597777537/job/145918706064	
+build	pass	22s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47597777588/job/145918763043	
+publish / build	pass	22s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47597777588/job/145918964968	
+smoke	pass	18s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47597777588/job/145918868682	
+summary	pass	2s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47597777588/job/145919080762	
+test (3.11)	pass	10s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47597777588/job/145918706866	
+test (3.12)	pass	10s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47597777588/job/145918706500	

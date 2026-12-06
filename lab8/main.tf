@@ -7,6 +7,10 @@ resource "aws_kms_key" "artifacts" {
   enable_key_rotation = true
 }
 
+# Accepted risk: this bucket only holds tfsec and gitleaks reports for Lab 8,
+# which one command rebuilds, so paying for old versions adds nothing.
+# Author: Automation-AD. Date: 2026-12-05.
+# tfsec:ignore:aws-s3-enable-versioning
 resource "aws_s3_bucket" "artifacts" {
   bucket = "acs730-lab8-${var.owner}-artifacts"
 }

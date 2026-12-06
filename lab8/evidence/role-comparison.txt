@@ -1,0 +1,20 @@
+== LabRole: attached policies
+AmazonSSMManagedInstanceCore
+AmazonEKSClusterPolicy
+AmazonEC2ContainerRegistryReadOnly
+AmazonEKSWorkerNodePolicy
+c231109a5813533l17011893t1w077932765602-VocLabPolicy3-HdfSrdS7rYCJ
+c231109a5813533l17011893t1w077932765602-VocLabPolicy1-yJRZVT1flkUL
+c231109a5813533l17011893t1w077932765602-VocLabPolicy2-5ySMKU78GzzY
+== LabRole: simulate-principal-policy
+iam:CreatePolicy	allowed
+budgets:ModifyBudget	implicitDeny
+ssmmessages:OpenControlChannel	allowed
+== voclabs: attached policies
+voc-cancel-cred
+Pvoclabs1
+Pvoclabs2
+== voclabs: simulate-principal-policy
+iam:CreatePolicy	allowed
+budgets:ModifyBudget	allowed
+ssmmessages:OpenControlChannel	allowed
