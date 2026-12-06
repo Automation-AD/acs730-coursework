@@ -1,0 +1,52 @@
+Note: this call was expected to be refused, but it succeeded for both roles.
+Each test policy was deleted right after.
+
+== create-policy as LabRole (workstation)
+{
+    "Policy": {
+        "PolicyName": "acs730-lab8-deploy",
+        "PolicyId": "ANPAREJJHUGRHQUXUANGC",
+        "Arn": "arn:aws:iam::077932765602:policy/acs730-lab8-deploy",
+        "Path": "/",
+        "DefaultVersionId": "v1",
+        "AttachmentCount": 0,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "CreateDate": "2026-12-06T02:21:04+00:00",
+        "UpdateDate": "2026-12-06T02:21:04+00:00"
+    }
+}
+
+Sun Dec  6 02:21:04 UTC 2026
+{
+    "UserId": "AROAREJJHUGRDKW3DNHWF:i-0ccbd8bb7c55f0858",
+    "Account": "077932765602",
+    "Arn": "arn:aws:sts::077932765602:assumed-role/LabRole/i-0ccbd8bb7c55f0858"
+}
+
+== create-policy as voclabs (AWS Details keys), user name redacted
+{
+    "Policy": {
+        "PolicyName": "acs730-lab8-deploy",
+        "PolicyId": "ANPAREJJHUGROI74GRJK2",
+        "Arn": "arn:aws:iam::077932765602:policy/acs730-lab8-deploy",
+        "Path": "/",
+        "DefaultVersionId": "v1",
+        "AttachmentCount": 0,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "CreateDate": "2026-12-06T02:24:06+00:00",
+        "UpdateDate": "2026-12-06T02:24:06+00:00"
+    }
+}
+
+Sun Dec  6 02:24:07 AM UTC 2026
+{
+    "UserId": "AROAREJJHUGRDTDFMKADV:user5412337=<redacted>",
+    "Account": "077932765602",
+    "Arn": "arn:aws:sts::077932765602:assumed-role/voclabs/user5412337=<redacted>"
+}
+
+== after deleting both
+$ aws iam get-policy --policy-arn arn:aws:iam::077932765602:policy/acs730-lab8-deploy
+An error occurred (NoSuchEntity) when calling the GetPolicy operation: Policy arn:aws:iam::077932765602:policy/acs730-lab8-deploy was not found.

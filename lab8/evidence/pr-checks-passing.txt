@@ -1,0 +1,7 @@
+build	pass	32s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47598265887/job/145920356662	
+publish / build	pass	15s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47598265887/job/145920561795	
+smoke	pass	8s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47598265887/job/145920519069	
+summary	pass	3s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47598265887/job/145920631994	
+test (3.11)	pass	7s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47598265887/job/145920308973	
+test (3.12)	pass	8s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47598265887/job/145920309162	
+tfsec	pass	5s	https://github.com/Automation-AD/acs730-coursework/actions/runs/47598265922/job/145920309067	
