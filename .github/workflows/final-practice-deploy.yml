@@ -1,11 +1,13 @@
-name: final-practice-deploy
+name: Final Practice Deploy
+
+# This workflow runs, goes green, and is not doing two of the jobs it appears
+# to be doing. Tasks 3 and 4.
 
 on:
   push:
     branches: [main]
     paths:
-      - 'final-practice/app/**'
-      - 'final-practice/k8s/**'
+      - 'final-practice/**'
       - '.github/workflows/final-practice-deploy.yml'
   workflow_dispatch:
 
@@ -17,30 +19,68 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    runs-on: self-hosted
+  policy-gate:
+    name: security scan
+    runs-on: ubuntu-latest
     env:
-      CLUSTER: acs730
-      NS: final
-      DEPLOYMENT: acs730-final
+      TFSEC_VERSION: v1.28.14
     steps:
       - uses: actions/checkout@v4
 
-      - name: Compute an image tag from the commit
-        id: meta
-        run: echo "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+
+      - name: Terraform validate
+        working-directory: final-practice/terraform
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+
+      - name: Install tfsec
+        run: |
+          curl -sSL -o tfsec \
+            "https://github.com/aquasecurity/tfsec/releases/download/${TFSEC_VERSION}/tfsec-linux-amd64"
+          chmod +x tfsec
+          sudo mv tfsec /usr/local/bin/tfsec
+          tfsec --version
+
+      - name: Scan the Terraform
+        continue-on-error: true
+        run: tfsec final-practice/terraform --no-color
+
+  deploy:
+    name: deploy to kubernetes
+    needs: policy-gate
+    runs-on: self-hosted
+    env:
+      KUBECONFIG: /home/ec2-user/.kube/config
+      CLUSTER: acs730
+      NS: acs730-final
+      IMAGE: acs730-web:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
 
       - name: Build the image
-        run: docker build -t "acs730-final:${{ steps.meta.outputs.tag }}" final-practice/app
+        run: docker build -t "$IMAGE" final-practice/app
 
       - name: Load the image into the kind cluster
-        run: kind load docker-image "acs730-final:${{ steps.meta.outputs.tag }}" --name "$CLUSTER"
+        run: kind load docker-image "$IMAGE" --name "$CLUSTER"
 
-      - name: Apply the manifests
-        run: kubectl apply -f final-practice/k8s/
+      - name: Apply manifests
+        run: |
+          kubectl apply -f final-practice/k8s/namespace.yaml
+          kubectl apply -f final-practice/k8s/
 
-      - name: Point the Deployment at this build
-        run: kubectl -n "$NS" set image "deployment/$DEPLOYMENT" app="acs730-final:${{ steps.meta.outputs.tag }}"
+      - name: Update the Deployment to this commit's image
+        run: kubectl -n "$NS" set image deployment/acs730-web "web=$IMAGE"
 
       - name: Smoke test
         run: curl -fsS http://localhost:30080/healthz
+
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          kubectl -n "$NS" get pods -o wide
+          kubectl -n "$NS" describe deployment/acs730-web
+          kubectl -n "$NS" logs -l app=acs730-web --tail=50 --all-containers || true

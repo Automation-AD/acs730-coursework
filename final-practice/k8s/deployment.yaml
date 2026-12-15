@@ -1,37 +1,54 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: acs730-final
-  namespace: final
+  name: acs730-web
+  namespace: acs730-final
+  labels:
+    app: acs730-web
 spec:
   replicas: 2
+  revisionHistoryLimit: 5
   selector:
     matchLabels:
-      app: acs730-final
+      app: acs730-web
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   template:
     metadata:
       labels:
-        app: acs730-final
+        app: web
     spec:
       containers:
-        - name: app
-          image: acs730-final:v1
+        - name: web
+          image: acs730-web:final-practice
           imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 8000
-          env:
-            - name: APP_VERSION
-              value: "v1"
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: acs730-web-config
           readinessProbe:
             httpGet:
-              path: /health
-              port: 8080
-            initialDelaySeconds: 2
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
             periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            failureThreshold: 3
           resources:
             requests:
               cpu: 50m
               memory: 64Mi
             limits:
-              cpu: 500m
+              cpu: 250m
               memory: 256Mi

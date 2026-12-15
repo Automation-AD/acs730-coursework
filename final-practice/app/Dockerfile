@@ -1,20 +1,20 @@
-FROM python:3.12-slim-bookworm
+# The application image. This file is correct -- nothing in this exam asks you
+# to change it. It is here so that you can see, from the source, which port the
+# application actually listens on.
+FROM python:3.11-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    APP_VERSION=dev
+    PYTHONUNBUFFERED=1
+
+RUN useradd --create-home --uid 10001 appuser
 
 WORKDIR /app
 
-# Dependencies first, from a file that changes rarely.
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Source last: a code change invalidates only this layer and what follows.
 COPY app.py ./
 
-RUN useradd --system --no-create-home --uid 10001 appuser \
- && chown -R appuser:appuser /app
 USER appuser
 
 EXPOSE 8000
