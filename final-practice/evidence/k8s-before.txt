@@ -1,0 +1,15 @@
+$ kubectl apply -f final-practice/k8s/
+configmap/acs730-web-config unchanged
+namespace/acs730-final unchanged
+service/acs730-web unchanged
+The Deployment "acs730-web" is invalid: spec.template.metadata.labels: Invalid value: map[string]string{"app":"web"}: `selector` does not match template `labels`
+
+# labels fixed, containerPort still 8080
+$ kubectl -n acs730-final get pods
+NAME                         READY   STATUS    RESTARTS   AGE
+acs730-web-6fbdc8b87-8ckpd   0/1     Running   0          30s
+acs730-web-6fbdc8b87-qwp4p   0/1     Running   0          30s
+$ kubectl -n acs730-final get events
+10s         Warning   Unhealthy           pod/acs730-web-6fbdc8b87-qwp4p    Liveness probe failed: Get "http://10.244.0.11:8080/healthz": dial tcp 10.244.0.11:8080: connect: connection refused
+5s          Warning   Unhealthy           pod/acs730-web-6fbdc8b87-8ckpd    Readiness probe failed: Get "http://10.244.0.10:8080/healthz": dial tcp 10.244.0.10:8080: connect: connection refused
+5s          Warning   Unhealthy           pod/acs730-web-6fbdc8b87-qwp4p    Readiness probe failed: Get "http://10.244.0.11:8080/healthz": dial tcp 10.244.0.11:8080: connect: connection refused
