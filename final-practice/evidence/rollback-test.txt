@@ -1,0 +1,154 @@
+Local run of the deploy job steps with the readiness path broken on purpose (not a GitHub Actions run).
+
+--- step: Build the image
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 633B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 136B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 181B done
+#5 DONE 0.0s
+
+#6 [3/6] WORKDIR /app
+#6 CACHED
+
+#7 [4/6] COPY requirements.txt ./
+#7 CACHED
+
+#8 [2/6] RUN useradd --create-home --uid 10001 appuser
+#8 CACHED
+
+#9 [5/6] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [6/6] COPY app.py ./
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 writing image sha256:1b36e74226c7403083d4934882a992c362f9ec8c7cda81712211535ad8ae33cc done
+#11 naming to docker.io/library/acs730-web:372b7cd746ae2e5fb424247fdaea9f0eb384af7d done
+#11 DONE 0.0s
+--- step: Load the image into the kind cluster
+Image: "acs730-web:372b7cd746ae2e5fb424247fdaea9f0eb384af7d" with ID "sha256:1b36e74226c7403083d4934882a992c362f9ec8c7cda81712211535ad8ae33cc" found to be already present on all nodes.
+--- step: Remember the current revision
+--- step: Apply manifests
+namespace/acs730-final unchanged
+configmap/acs730-web-config unchanged
+deployment.apps/acs730-web configured
+namespace/acs730-final unchanged
+service/acs730-web unchanged
+--- step: Update the Deployment to this commit's image
+deployment.apps/acs730-web image updated
+--- step: Wait for the rollout
+Waiting for deployment spec update to be observed...
+Waiting for deployment "acs730-web" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "acs730-web" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "acs730-web" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+exit code 1
+--- skipped: Smoke test
+--- step: Roll back
+deployment.apps/acs730-web rolled back
+Waiting for deployment "acs730-web" rollout to finish: 1 old replicas are pending termination...
+deployment "acs730-web" successfully rolled out
+--- step: Diagnostics on failure
+NAME                        READY   STATUS        RESTARTS      AGE    IP            NODE                   NOMINATED NODE   READINESS GATES
+acs730-web-f6744fc5-w9nfm   0/1     Terminating   1 (29s ago)   90s    10.244.0.17   acs730-control-plane   <none>           <none>
+acs730-web-f69bc4bf-8mtj7   1/1     Running       0             103s   10.244.0.14   acs730-control-plane   <none>           <none>
+acs730-web-f69bc4bf-v8nbt   1/1     Running       0             98s    10.244.0.15   acs730-control-plane   <none>           <none>
+Name:                   acs730-web
+Namespace:              acs730-final
+CreationTimestamp:      Tue, 15 Dec 2026 01:02:43 +0000
+Labels:                 app=acs730-web
+Annotations:            deployment.kubernetes.io/revision: 6
+Selector:               app=acs730-web
+Replicas:               2 desired | 2 updated | 2 total | 2 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  0 max unavailable, 1 max surge
+Pod Template:
+  Labels:  app=acs730-web
+  Containers:
+   web:
+    Image:      acs730-web:372b7cd746ae2e5fb424247fdaea9f0eb384af7d
+    Port:       8000/TCP
+    Host Port:  0/TCP
+    Limits:
+      cpu:     250m
+      memory:  256Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Liveness:   http-get http://:http/healthz delay=15s timeout=1s period=20s #success=1 #failure=3
+    Readiness:  http-get http://:http/healthz delay=3s timeout=1s period=5s #success=1 #failure=3
+    Environment Variables from:
+      acs730-web-config  ConfigMap  Optional: false
+    Environment:         <none>
+    Mounts:
+      /tmp from tmp (rw)
+  Volumes:
+   tmp:
+    Type:          EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:        
+    SizeLimit:     <unset>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  acs730-web-6fbdc8b87 (0/0 replicas created), acs730-web-7b8c965cb5 (0/0 replicas created), acs730-web-58547c9b8c (0/0 replicas created), acs730-web-f6744fc5 (0/0 replicas created)
+NewReplicaSet:   acs730-web-f69bc4bf (2/2 replicas created)
+Events:
+  Type    Reason             Age               From                   Message
+  ----    ------             ----              ----                   -------
+  Normal  ScalingReplicaSet  3m9s              deployment-controller  Scaled up replica set acs730-web-6fbdc8b87 to 2
+  Normal  ScalingReplicaSet  2m39s             deployment-controller  Scaled up replica set acs730-web-7b8c965cb5 to 1
+  Normal  ScalingReplicaSet  2m34s             deployment-controller  Scaled down replica set acs730-web-6fbdc8b87 to 1 from 2
+  Normal  ScalingReplicaSet  2m34s             deployment-controller  Scaled up replica set acs730-web-7b8c965cb5 to 2 from 1
+  Normal  ScalingReplicaSet  2m29s             deployment-controller  Scaled down replica set acs730-web-6fbdc8b87 to 0 from 1
+  Normal  ScalingReplicaSet  104s              deployment-controller  Scaled up replica set acs730-web-f69bc4bf to 1
+  Normal  ScalingReplicaSet  99s               deployment-controller  Scaled down replica set acs730-web-7b8c965cb5 to 1 from 2
+  Normal  ScalingReplicaSet  99s               deployment-controller  Scaled up replica set acs730-web-f69bc4bf to 2 from 1
+  Normal  ScalingReplicaSet  93s               deployment-controller  Scaled down replica set acs730-web-7b8c965cb5 to 0 from 1
+  Normal  ScalingReplicaSet  1s (x4 over 91s)  deployment-controller  (combined from similar events): Scaled down replica set acs730-web-f6744fc5 to 0 from 1
+[2026-12-15 01:04:16 +0000] [1] [INFO] Starting gunicorn 22.0.0
+[2026-12-15 01:04:16 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+[2026-12-15 01:04:16 +0000] [1] [INFO] Using worker: sync
+[2026-12-15 01:04:16 +0000] [13] [INFO] Booting worker with pid: 13
+[2026-12-15 01:04:16 +0000] [14] [INFO] Booting worker with pid: 14
+[2026-12-15 01:05:25 +0000] [1] [INFO] Starting gunicorn 22.0.0
+[2026-12-15 01:05:25 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+[2026-12-15 01:05:25 +0000] [1] [INFO] Using worker: sync
+[2026-12-15 01:05:25 +0000] [13] [INFO] Booting worker with pid: 13
+[2026-12-15 01:05:25 +0000] [14] [INFO] Booting worker with pid: 14
+[2026-12-15 01:05:51 +0000] [1] [INFO] Handling signal: term
+[2026-12-15 01:05:51 +0000] [13] [INFO] Worker exiting (pid: 13)
+[2026-12-15 01:05:51 +0000] [14] [INFO] Worker exiting (pid: 14)
+[2026-12-15 01:04:11 +0000] [1] [INFO] Starting gunicorn 22.0.0
+[2026-12-15 01:04:11 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+[2026-12-15 01:04:11 +0000] [1] [INFO] Using worker: sync
+[2026-12-15 01:04:11 +0000] [13] [INFO] Booting worker with pid: 13
+[2026-12-15 01:04:11 +0000] [14] [INFO] Booting worker with pid: 14
+JOB RESULT: failure
+image before: acs730-web:372b7cd746ae2e5fb424247fdaea9f0eb384af7d
+image after:  acs730-web:372b7cd746ae2e5fb424247fdaea9f0eb384af7d
+probe path after: /healthz
+NAME                        READY   STATUS        RESTARTS      AGE
+acs730-web-f6744fc5-w9nfm   0/1     Terminating   1 (30s ago)   91s
+acs730-web-f69bc4bf-8mtj7   1/1     Running       0             104s
+acs730-web-f69bc4bf-v8nbt   1/1     Running       0             99s
