@@ -42,6 +42,22 @@ variable "app_port" {
   default     = 8000
 }
 
+variable "node_port" {
+  description = "NodePort the application is reached on."
+  type        = number
+  default     = 30080
+}
+
+variable "allowed_cidr" {
+  description = "Network allowed to reach the NodePort, for example 203.0.113.10/32."
+  type        = string
+
+  validation {
+    condition     = can(cidrhost(var.allowed_cidr, 0)) && !endswith(var.allowed_cidr, "/0")
+    error_message = "allowed_cidr must be a real CIDR block and cannot be 0.0.0.0/0."
+  }
+}
+
 locals {
   common_tags = {
     Project   = var.project
@@ -69,18 +85,17 @@ resource "aws_subnet" "app" {
   })
 }
 
-# Written in a hurry by somebody who wanted the demo to work.
 resource "aws_security_group" "app" {
   name        = "${var.project}-app"
   description = "Application node access"
   vpc_id      = aws_vpc.app.id
 
   ingress {
-    description = "Application and node ports"
-    from_port   = 0
-    to_port     = 65535
+    description = "NodePort from one network"
+    from_port   = var.node_port
+    to_port     = var.node_port
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.allowed_cidr]
   }
 
   egress {
