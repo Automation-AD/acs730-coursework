@@ -52,7 +52,7 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: self-hosted
     env:
-      KUBECONFIG: /home/ec2-user/.kube/config
+      KUBECONFIG: /home/acs730-user/.kube/config
       CLUSTER: acs730
       NS: acs730-final
       IMAGE: acs730-web:${{ github.sha }}
@@ -65,6 +65,12 @@ jobs:
       - name: Load the image into the kind cluster
         run: kind load docker-image "$IMAGE" --name "$CLUSTER"
 
+      - name: Remember the current revision
+        id: before
+        run: |
+          rev=$(kubectl -n "$NS" get deployment acs730-web -o jsonpath='{.metadata.annotations.deployment\.kubernetes\.io/revision}' 2>/dev/null || true)
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+
       - name: Apply manifests
         run: |
           kubectl apply -f final-practice/k8s/namespace.yaml
@@ -73,8 +79,28 @@ jobs:
       - name: Update the Deployment to this commit's image
         run: kubectl -n "$NS" set image deployment/acs730-web "web=$IMAGE"
 
+      - name: Wait for the rollout
+        id: rollout
+        run: kubectl -n "$NS" rollout status deployment/acs730-web --timeout=90s
+
       - name: Smoke test
-        run: curl -fsS http://localhost:30080/healthz
+        id: smoke
+        run: |
+          end=$((SECONDS + 30))
+          while [ "$SECONDS" -lt "$end" ]; do
+            curl -fsS --max-time 3 http://localhost:30080/healthz && exit 0
+            sleep 2
+          done
+          echo "no healthy answer after 30 seconds"
+          exit 1
+
+      - name: Roll back
+        if: failure() && (steps.rollout.outcome == 'failure' || steps.smoke.outcome == 'failure')
+        env:
+          REV: ${{ steps.before.outputs.rev }}
+        run: |
+          kubectl -n "$NS" rollout undo deployment/acs730-web --to-revision="${REV:-0}"
+          kubectl -n "$NS" rollout status deployment/acs730-web --timeout=90s
 
       - name: Diagnostics on failure
         if: failure()
