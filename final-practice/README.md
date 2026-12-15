@@ -50,3 +50,13 @@ is actually wrong. Read them before you change anything.
 in `.github/workflows/`, not in this folder -- GitHub only reads workflows from
 there. Its `deploy` job runs on your **self-hosted runner**, so that runner has
 to be up before the workflow can do anything.
+
+## Changes made
+
+- `ansible/site.yml`: fully qualified modules, page from a template, restart handler.
+- `k8s/deployment.yaml`: template label matches the selector, port 8000, hardened container with an `emptyDir` on `/tmp`.
+- Workflow: rollout check, 30 second smoke retry, rollback, blocking tfsec. The starter's kubeconfig path was for `ec2-user`; my workstation user is `acs730-user`.
+- The workflow also runs on pull requests so `security scan` can be a required check. The deploy job is skipped there.
+- `terraform/`: NodePort only, from `allowed_cidr`. `monitoring.tf` adds the alarm and SNS topic.
+- `scripts/publish-metric.sh` publishes the alarm's metric every 60 seconds.
+

@@ -1,0 +1,3 @@
+publish-metric.sh, one sample sent from the workstation
+UnavailableReplicas	acs730-web
+2026-12-15T01:12:00+00:00	0.0

@@ -1,0 +1,38 @@
+Applied to LocalStack (not real AWS), allowed_cidr=203.0.113.10/32
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+data.aws_caller_identity.current
+aws_cloudwatch_metric_alarm.unavailable_replicas
+aws_kms_key.alerts
+aws_security_group.app
+aws_sns_topic.alerts
+aws_subnet.app
+aws_vpc.app
+# aws_cloudwatch_metric_alarm.unavailable_replicas:
+resource "aws_cloudwatch_metric_alarm" "unavailable_replicas" {
+    actions_enabled                       = true
+    alarm_actions                         = [
+        "arn:aws:sns:us-east-1:000000000000:acs730-final-alerts",
+    ]
+    alarm_description                     = "Pods of acs730-web are not becoming available"
+    alarm_name                            = "acs730-final-unavailable-replicas"
+    arn                                   = "arn:aws:cloudwatch:us-east-1:000000000000:alarm:acs730-final-unavailable-replicas"
+    comparison_operator                   = "GreaterThanThreshold"
+    datapoints_to_alarm                   = 0
+    dimensions                            = {
+        "Deployment" = "acs730-web"
+    }
+    evaluate_low_sample_count_percentiles = null
+    evaluation_periods                    = 3
+    extended_statistic                    = null
+    id                                    = "acs730-final-unavailable-replicas"
+    metric_name                           = "UnavailableReplicas"
+    namespace                             = "ACS730/FinalPractice"
+    period                                = 60
+    statistic                             = "Maximum"
+    tags                                  = {}
+    tags_all                              = {}
+    threshold                             = 0
+    threshold_metric_id                   = null
+    treat_missing_data                    = "breaching"
+    unit                                  = null
+}
