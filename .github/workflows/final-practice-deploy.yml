@@ -1,0 +1,46 @@
+name: final-practice-deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'final-practice/app/**'
+      - 'final-practice/k8s/**'
+      - '.github/workflows/final-practice-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-practice-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    env:
+      CLUSTER: acs730
+      NS: final
+      DEPLOYMENT: acs730-final
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compute an image tag from the commit
+        id: meta
+        run: echo "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+
+      - name: Build the image
+        run: docker build -t "acs730-final:${{ steps.meta.outputs.tag }}" final-practice/app
+
+      - name: Load the image into the kind cluster
+        run: kind load docker-image "acs730-final:${{ steps.meta.outputs.tag }}" --name "$CLUSTER"
+
+      - name: Apply the manifests
+        run: kubectl apply -f final-practice/k8s/
+
+      - name: Point the Deployment at this build
+        run: kubectl -n "$NS" set image "deployment/$DEPLOYMENT" app="acs730-final:${{ steps.meta.outputs.tag }}"
+
+      - name: Smoke test
+        run: curl -fsS http://localhost:30080/healthz
